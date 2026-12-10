@@ -15,7 +15,7 @@ const REGIONS = [
   ['abdomen', 'Abdomen'], ['bassin', 'Bassin'], ['membre_sup', 'Membres sup.'], ['membre_inf', 'Membres inf.'],
 ];
 const COULEUR_SELECTION = new THREE.Color(0x3d8bff);
-const NOMS_TYPES = { coeur: 'Cœur', artere: 'Artère', veine: 'Veine' };
+const NOMS_TYPES = { coeur: 'Cœur', artere: 'Artère', veine: 'Veine', encephale: 'Encéphale', moelle: 'Moelle spinale', nerf: 'Nerf' };
 
 // ------------------------------------------------------------------ état
 const etat = {

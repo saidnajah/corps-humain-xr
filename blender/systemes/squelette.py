@@ -423,7 +423,7 @@ def construire_membre_sup(fin, s):
         ligne = []
         for j in range(6):
             p = lerp(M[i], L[i], j / 5)
-            p.y = y_dos(p.x, p.z) + 0.010 - 0.02 * (j / 5) ** 2
+            p.y = y_dos(p.x, p.z) + 0.010
             ligne.append(p)
         grille.append(ligne)
     f.plaque(grille, 0.005)

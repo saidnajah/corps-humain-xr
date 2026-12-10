@@ -38,7 +38,12 @@
     "fichier": "modeles/nerveux.glb",
     "fiches": "data/nerveux.json",
     "couleur": "#f2c94c",
-    "disponible": false
+    "disponible": true,
+    "types": [
+      { "id": "encephale", "nom": "Encéphale" },
+      { "id": "moelle", "nom": "Moelle" },
+      { "id": "nerf", "nom": "Nerfs" }
+    ]
   },
   {
     "id": "organes",

@@ -1,0 +1,154 @@
+{
+  "lobe_frontal": {
+    "titre": "Lobe frontal",
+    "latin": "Lobus frontalis",
+    "nombre": "2 (un par hémisphère)",
+    "role": "Planification, prise de décision, langage parlé et commande des mouvements volontaires.",
+    "detail": "Il est situé en avant de la scissure centrale (sillon de Rolando). Le gyrus précentral contient l'aire motrice primaire. L'aire de Broca, en général dans l'hémisphère gauche, permet de produire la parole. Le cortex préfrontal intervient dans l'attention, le jugement et le contrôle du comportement.",
+    "anecdote": "C'est la dernière région du cerveau à achever sa maturation, vers 25 ans."
+  },
+  "lobe_parietal": {
+    "titre": "Lobe pariétal",
+    "latin": "Lobus parietalis",
+    "nombre": "2 (un par hémisphère)",
+    "role": "Sensibilité du corps (toucher, douleur, température, position) et perception de l'espace.",
+    "detail": "Il est situé en arrière de la scissure centrale. Le gyrus postcentral contient l'aire somesthésique primaire, où chaque partie du corps est représentée (homoncule sensitif). Il intègre aussi les informations visuelles et sensitives pour orienter le geste.",
+    "anecdote": "La main et les lèvres occupent une surface de cortex sensitif bien plus grande que le dos entier."
+  },
+  "lobe_temporal": {
+    "titre": "Lobe temporal",
+    "latin": "Lobus temporalis",
+    "nombre": "2 (un par hémisphère)",
+    "role": "Audition, compréhension du langage et mémoire.",
+    "detail": "Il est situé sous la scissure latérale (de Sylvius). Il contient l'aire auditive primaire et, en général à gauche, l'aire de Wernicke pour la compréhension du langage. Sa face interne abrite l'hippocampe, essentiel à la formation des souvenirs.",
+    "anecdote": "L'hippocampe doit son nom à sa forme, qui rappelle celle d'un cheval de mer."
+  },
+  "lobe_occipital": {
+    "titre": "Lobe occipital",
+    "latin": "Lobus occipitalis",
+    "nombre": "2 (un par hémisphère)",
+    "role": "Centre de la vision : il analyse les formes, les couleurs et les mouvements.",
+    "detail": "Il est situé à l'arrière des hémisphères. Le cortex visuel primaire borde la scissure calcarine. Chaque hémisphère traite le champ visuel opposé : ce que l'on voit à gauche est analysé par le lobe occipital droit.",
+    "anecdote": "Un choc à l'arrière de la tête peut faire « voir des étoiles » parce qu'il excite le cortex visuel."
+  },
+  "cervelet": {
+    "titre": "Cervelet",
+    "latin": "Cerebellum",
+    "nombre": "1 (deux hémisphères cérébelleux et un vermis)",
+    "role": "Coordination des mouvements, équilibre, tonus et apprentissage des gestes.",
+    "detail": "Il est situé sous les lobes occipitaux, en arrière du tronc cérébral. Il compare en permanence le mouvement prévu et le mouvement réalisé pour le corriger. Sa surface est plissée en fines lamelles parallèles.",
+    "anecdote": "Il ne représente qu'environ 10 % du volume de l'encéphale mais contient plus de la moitié de ses neurones."
+  },
+  "tronc_cerebral": {
+    "titre": "Tronc cérébral",
+    "latin": "Truncus encephali",
+    "nombre": "1 (mésencéphale, pont, moelle allongée)",
+    "role": "Relie le cerveau à la moelle spinale et contrôle les fonctions vitales : respiration, rythme cardiaque, vigilance.",
+    "detail": "Toutes les voies motrices et sensitives entre le cerveau et le corps y passent. Il contient les noyaux de la plupart des nerfs crâniens (III à XII) et les centres de la respiration et de la régulation cardiovasculaire.",
+    "anecdote": "Les voies motrices se croisent dans la moelle allongée : c'est pourquoi l'hémisphère gauche commande le côté droit du corps."
+  },
+  "nerf_optique": {
+    "titre": "Nerfs optiques et chiasma",
+    "latin": "Nervus opticus (II)",
+    "nombre": "2 nerfs, 1 chiasma",
+    "role": "Transmettent les images de la rétine vers le cerveau.",
+    "detail": "Chaque nerf optique quitte l'arrière de l'œil et traverse le canal optique. Au chiasma, les fibres venant de la moitié interne de chaque rétine passent du côté opposé. Les voies se poursuivent ensuite jusqu'au thalamus puis au lobe occipital.",
+    "anecdote": "L'endroit où le nerf quitte la rétine n'a aucun photorécepteur : c'est la tache aveugle."
+  },
+  "moelle_spinale": {
+    "titre": "Moelle spinale",
+    "latin": "Medulla spinalis",
+    "nombre": "1, d'où partent 31 paires de nerfs spinaux",
+    "role": "Conduit les messages entre l'encéphale et le corps, et organise les réflexes.",
+    "detail": "Elle descend dans le canal vertébral, du trou occipital jusqu'à la vertèbre L1 ou L2 environ, où elle se termine par le cône médullaire. Elle présente deux renflements, cervical et lombaire, d'où partent les nerfs des membres. Elle est protégée par les méninges et le liquide cérébrospinal.",
+    "anecdote": "Le réflexe rotulien passe uniquement par la moelle : la jambe bouge avant que le cerveau ne soit informé."
+  },
+  "queue_de_cheval": {
+    "titre": "Queue de cheval",
+    "latin": "Cauda equina",
+    "nombre": "Faisceau de racines lombaires, sacrées et coccygiennes",
+    "role": "Racines nerveuses qui descendent dans le canal vertébral sous la fin de la moelle pour innerver les membres inférieurs et le petit bassin.",
+    "detail": "La colonne grandit plus que la moelle pendant le développement. Les racines des derniers nerfs doivent donc descendre dans le canal avant de sortir par leur foramen. Cette disposition permet de réaliser une ponction lombaire sous L2 sans risque de toucher la moelle.",
+    "anecdote": "Son nom vient de l'aspect de ce faisceau de fibres, qui rappelle la queue d'un cheval."
+  },
+  "nerf_vague": {
+    "titre": "Nerf vague",
+    "latin": "Nervus vagus (X)",
+    "nombre": "2",
+    "role": "Principal nerf du système parasympathique : il ralentit le cœur et commande la digestion.",
+    "detail": "Il sort du crâne, descend dans le cou à côté de la carotide et de la veine jugulaire, traverse le thorax le long de l'œsophage puis passe le diaphragme. Il innerve le larynx, le cœur, les poumons et la majeure partie du tube digestif.",
+    "anecdote": "Son nom vient du latin vagus, « errant », à cause de son long trajet dans le corps."
+  },
+  "nerfs_intercostaux": {
+    "titre": "Nerfs intercostaux",
+    "latin": "Nervi intercostales",
+    "nombre": "11 paires (T1 à T11) et 1 paire de nerfs subcostaux (T12)",
+    "role": "Commandent les muscles intercostaux et de la paroi abdominale, et donnent la sensibilité de la peau du tronc.",
+    "detail": "Ce sont les branches antérieures des nerfs spinaux thoraciques. Chacun chemine sous une côte avec l'artère et la veine intercostales. Les derniers continuent vers la paroi de l'abdomen.",
+    "anecdote": "Le zona suit souvent le territoire d'un seul nerf intercostal, ce qui dessine une bande sur un côté du thorax."
+  },
+  "plexus_brachial": {
+    "titre": "Plexus brachial",
+    "latin": "Plexus brachialis",
+    "nombre": "2 (racines C5 à T1)",
+    "role": "Réseau de nerfs qui assure toute l'innervation du membre supérieur.",
+    "detail": "Les racines C5 à T1 se réunissent en troncs, se divisent puis se regroupent en faisceaux autour de l'artère axillaire. De ces faisceaux naissent les nerfs du bras : musculocutané, axillaire, radial, médian et ulnaire.",
+    "anecdote": "Un étirement violent du cou et de l'épaule, par exemple lors d'une chute de moto, peut arracher ces racines."
+  },
+  "nerf_median": {
+    "titre": "Nerf médian",
+    "latin": "Nervus medianus",
+    "nombre": "2",
+    "role": "Commande la flexion des doigts et du poignet et la plupart des muscles du pouce ; sensibilité du pouce, de l'index et du majeur.",
+    "detail": "Il descend le long de l'artère brachiale, passe au pli du coude puis au milieu de l'avant-bras. Au poignet, il traverse le canal carpien sous le ligament transverse avant de se ramifier dans la main.",
+    "anecdote": "Sa compression dans le canal carpien provoque des fourmillements des doigts, surtout la nuit : c'est le syndrome du canal carpien."
+  },
+  "nerf_ulnaire": {
+    "titre": "Nerf ulnaire",
+    "latin": "Nervus ulnaris",
+    "nombre": "2",
+    "role": "Commande la plupart des petits muscles de la main ; sensibilité de l'annulaire et de l'auriculaire.",
+    "detail": "Il descend à la face interne du bras puis passe derrière l'épicondyle médial de l'humérus, juste sous la peau. Il longe ensuite le bord interne de l'avant-bras jusqu'à la main.",
+    "anecdote": "La décharge électrique ressentie quand on se cogne le coude vient de ce nerf, comprimé contre l'os."
+  },
+  "nerf_radial": {
+    "titre": "Nerf radial",
+    "latin": "Nervus radialis",
+    "nombre": "2",
+    "role": "Commande l'extension du coude, du poignet et des doigts ; sensibilité du dos de la main.",
+    "detail": "Il contourne la face postérieure de l'humérus dans le sillon du nerf radial, puis passe en avant du coude et se divise en une branche motrice profonde et une branche sensitive superficielle.",
+    "anecdote": "Une fracture de la diaphyse de l'humérus peut le léser et donner une « main tombante »."
+  },
+  "nerf_femoral": {
+    "titre": "Nerf fémoral",
+    "latin": "Nervus femoralis",
+    "nombre": "2 (racines L2 à L4)",
+    "role": "Commande les fléchisseurs de la hanche et le quadriceps, qui étend le genou ; sensibilité de l'avant de la cuisse.",
+    "detail": "Issu du plexus lombaire, il descend dans le muscle psoas puis passe sous le ligament inguinal, en dehors de l'artère fémorale. Il se divise rapidement en nombreuses branches. Sa branche saphène descend jusqu'au pied.",
+    "anecdote": "C'est lui qui transmet le réflexe rotulien quand le médecin tape sous le genou."
+  },
+  "nerf_sciatique": {
+    "titre": "Nerf sciatique",
+    "latin": "Nervus ischiadicus",
+    "nombre": "2 (racines L4 à S3)",
+    "role": "Commande les muscles de l'arrière de la cuisse et tous ceux de la jambe et du pied.",
+    "detail": "Issu du plexus sacral, il sort du bassin par la grande incisure ischiatique sous le muscle piriforme. Il descend à l'arrière de la cuisse et se divise, en général au-dessus du genou, en nerf tibial et nerf fibulaire commun.",
+    "anecdote": "C'est le nerf le plus long et le plus épais du corps : environ la largeur d'un pouce à sa sortie du bassin."
+  },
+  "nerf_tibial": {
+    "titre": "Nerf tibial",
+    "latin": "Nervus tibialis",
+    "nombre": "2",
+    "role": "Commande les muscles du mollet et de la plante du pied ; sensibilité de la plante.",
+    "detail": "Il traverse la fosse poplitée derrière le genou, descend entre les muscles du mollet puis passe derrière la malléole médiale, dans le canal tarsien, avant de se diviser en nerfs plantaires.",
+    "anecdote": "Il permet de se mettre sur la pointe des pieds."
+  },
+  "nerf_fibulaire_commun": {
+    "titre": "Nerf fibulaire commun",
+    "latin": "Nervus fibularis communis",
+    "nombre": "2",
+    "role": "Commande les muscles qui relèvent le pied et les orteils, et ceux qui tournent le pied vers l'extérieur.",
+    "detail": "Il contourne le col de la fibula juste sous la peau, puis se divise en nerf fibulaire profond (loge antérieure de la jambe) et superficiel (loge latérale et dos du pied).",
+    "anecdote": "Croiser longtemps les jambes peut le comprimer contre la fibula et engourdir le pied."
+  }
+}

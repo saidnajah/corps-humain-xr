@@ -9,12 +9,12 @@ Le corps est construit **couche par couche** dans Blender, par script :
 |---|---|---|
 | 1 | **Squelette** (88 pièces : os seuls ou groupes de petits os) | ✅ disponible |
 | 2 | **Système sanguin** (cœur, 51 vaisseaux : grandes artères et veines) | ✅ disponible |
-| 3 | Système nerveux (encéphale, moelle spinale, nerfs) | ⏳ à venir |
+| 3 | **Système nerveux** (encéphale en 4 lobes, cervelet, tronc cérébral, moelle, 33 pièces) | ✅ disponible |
 | 4 | Organes (poumons, foie, estomac, intestins, reins…) | ⏳ à venir |
 | 5 | Muscles | ⏳ à venir |
 | 6 | Peau | ⏳ à venir |
 
-![Squelette](rendus/squelette.png) ![Système sanguin](rendus/sanguin.png)
+![Squelette](rendus/squelette.png) ![Système sanguin](rendus/sanguin.png) ![Système nerveux](rendus/nerveux.png)
 
 **En ligne :** https://saidnajah.github.io/corps-humain-xr/
 
@@ -23,6 +23,10 @@ Le corps est construit **couche par couche** dans Blender, par script :
 - **Couches** : chaque système est un fichier `.glb` séparé, affiché / masqué par une case à cocher,
   avec un curseur d'**opacité** (pour voir à travers la peau ou les muscles quand ils seront ajoutés).
 - **Système sanguin** : cœur qui bat (≈ 72 / min, bouton pour l'arrêter), filtre **Cœur / Artères / Veines**.
+- **Système nerveux** : hémisphères à circonvolutions découpés en lobes colorés (frontal, pariétal, temporal,
+  occipital), cervelet, tronc cérébral, nerfs optiques, moelle dans le canal vertébral, queue de cheval,
+  nerfs vagues, intercostaux, plexus brachial (médian, ulnaire, radial), fémoral, sciatique, tibial,
+  fibulaire ; filtre **Encéphale / Moelle / Nerfs**.
   Convention des atlas : sang riche en oxygène en rouge, pauvre en oxygène en bleu (les artères
   pulmonaires sont donc bleues et les veines pulmonaires rouges).
 - **Régions** : tête, colonne, thorax, abdomen, bassin, membres supérieurs, membres inférieurs (la caméra cadre la région).
@@ -72,12 +76,14 @@ Tout le modèle est **généré par script** : rien n'est sculpté à la main, i
 | `blender/commun.py` | outils de modélisation : ellipsoïdes, tubes lissés, plaques, remaillage voxel + lissage + allègement, matériaux |
 | `blender/systemes/squelette.py` | le squelette (≈ 1,75 m) |
 | `blender/systemes/sanguin.py` | le cœur et les vaisseaux, calés sur les repères du squelette |
+| `blender/systemes/nerveux.py` | encéphale (relief de sillons par bruit, découpe en lobes), moelle dans le canal vertébral, nerfs |
 | `modeles/squelette.glb` | squelette, glTF compressé Draco (≈ 0,8 Mo, ≈ 220 000 triangles) |
 | `modeles/sanguin.glb` | système sanguin (≈ 0,2 Mo, ≈ 53 000 triangles) |
+| `modeles/nerveux.glb` | système nerveux (≈ 0,4 Mo, ≈ 121 000 triangles) |
 | `modeles/source/corps_humain.blend` | scène Blender complète (Blender 5.3), à ouvrir et retoucher |
 | `rendus/*.png` | aperçus |
 
-Sans argument, le script construit tous les systèmes disponibles (`--systemes squelette,sanguin`).
+Sans argument, le script construit tous les systèmes disponibles (`--systemes squelette,sanguin,nerveux`) ; la construction complète prend environ 3 minutes.
 
 Méthode : chaque os est assemblé à partir de formes simples (ellipsoïdes, tubes à section elliptique,
 plaques épaisses), puis fusionné par un **remaillage voxel**, creusé par des **booléens** (orbites,
@@ -87,8 +93,10 @@ Repère : mètres, sujet debout en position anatomique, regard vers −Y dans Bl
 la page), côté gauche du sujet = +X. Hiérarchie : `Squelette` → `Region_<région>` → os.
 Chaque os porte des propriétés personnalisées exportées dans les `extras` glTF :
 `systeme`, `id` (clé de la fiche), `nom`, `region`, `cote` (`G` / `D`), et pour le système sanguin
-`type` (`coeur`, `artere`, `veine`) et `anim` (`battement`). Les vaisseaux sont des tubes lissés le long de
-trajets anatomiques ; un contrôle dans Blender a vérifié qu'ils ne traversent pas les os.
+`type` (`coeur`, `artere`, `veine`) et `anim` (`battement`), pour le système nerveux `type` (`encephale`,
+`moelle`, `nerf`). Vaisseaux et nerfs sont des tubes lissés le long de trajets anatomiques ; un contrôle
+dans Blender a vérifié qu'ils ne traversent pas les os (les racines nerveuses sortent par les foramens
+intervertébraux).
 
 ## Ajouter une couche (étapes suivantes)
 
@@ -111,6 +119,7 @@ js/app.js             scène, couches, sélection, fiches, vue éclatée, WebXR 
 data/couches.json     liste des couches (ordre : de la plus profonde à la plus superficielle)
 data/squelette.json   fiches des os (28 fiches)
 data/sanguin.json     fiches du cœur et des vaisseaux (31 fiches)
+data/nerveux.json     fiches de l'encéphale, de la moelle et des nerfs (19 fiches)
 modeles/              fichiers .glb (un par couche) + source Blender
 blender/              scripts de construction
 rendus/               aperçus
@@ -122,6 +131,7 @@ rendus/               aperçus
 |---|---|
 | Chargement, couches, opacité, régions, recherche, sélection, fiche, isoler, vue éclatée | ✅ testé (Chrome PC) |
 | Système sanguin : affichage, fiches, filtre cœur / artères / veines, recherche | ✅ testé (Chrome PC) |
+| Système nerveux : affichage, fiches, filtre encéphale / moelle / nerfs, recherche | ✅ testé (Chrome PC) |
 | AR sur téléphone Android (hit-test, pose, maquette / taille réelle, sélection au doigt) | ⏳ à tester |
 | AR / VR sur Meta Quest 3 (manettes, panneau 3D, joysticks) | ⏳ à tester |
 
