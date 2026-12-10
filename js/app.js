@@ -17,7 +17,7 @@ const REGIONS = [
 const COULEUR_SELECTION = new THREE.Color(0x3d8bff);
 const NOMS_TYPES = { coeur: 'Cœur', artere: 'Artère', veine: 'Veine', encephale: 'Encéphale', moelle: 'Moelle spinale', nerf: 'Nerf',
   respiratoire: 'Appareil respiratoire', digestif: 'Appareil digestif', urinaire: 'Appareil urinaire', endocrine: 'Glande endocrine',
-  superficiel: 'Muscle superficiel', profond: 'Muscle profond' };
+  superficiel: 'Muscle superficiel', profond: 'Muscle profond', peau: 'Peau' };
 
 // ------------------------------------------------------------------ état
 const etat = {
@@ -96,7 +96,7 @@ async function chargerJSON(url) {
 async function demarrer() {
   const defs = await chargerJSON('data/couches.json');
   for (const def of defs) {
-    const couche = { def, groupe: new THREE.Group(), meshes: [], visible: def.disponible, opacite: 1, fiches: {},
+    const couche = { def, groupe: new THREE.Group(), meshes: [], visible: def.disponible, opacite: (def.opacite ?? 100) / 100, fiches: {},
       typesMasques: new Set() };
     couche.groupe.name = def.id;
     corps.add(couche.groupe);
@@ -163,7 +163,7 @@ function construireUICouches() {
         <label><input type="checkbox" ${c.visible ? 'checked' : ''} ${c.def.disponible ? '' : 'disabled'}> ${c.def.nom}</label>
         ${c.def.disponible ? '' : '<span class="badge">à venir</span>'}
       </div>
-      ${c.def.disponible ? '<input type="range" min="0" max="100" value="100" title="Opacité">' : ''}
+      ${c.def.disponible ? `<input type="range" min="0" max="100" value="${c.def.opacite ?? 100}" title="Opacité">` : ''}
       ${c.def.disponible && c.def.types ? `<div class="puces types">${c.def.types.map((t) =>
         `<button class="on" data-type="${t.id}">${t.nom}</button>`).join('')}</div>` : ''}`;
     li.title = c.def.description || '';

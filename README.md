@@ -12,16 +12,16 @@ Le corps est construit **couche par couche** dans Blender, par script :
 | 3 | **Système nerveux** (encéphale en 4 lobes, cervelet, tronc cérébral, moelle, 33 pièces) | ✅ disponible |
 | 4 | **Organes** (appareils respiratoire, digestif et urinaire, thyroïde, surrénales : 25 pièces) | ✅ disponible |
 | 5 | **Muscles** (61 pièces : tête et cou, tronc, diaphragme, membres) | ✅ disponible |
-| 6 | Peau | ⏳ à venir |
+| 6 | **Peau** (enveloppe découpée en 8 zones, transparente par défaut) | ✅ disponible |
 
-![Squelette](rendus/squelette.png) ![Système sanguin](rendus/sanguin.png) ![Système nerveux](rendus/nerveux.png) ![Organes](rendus/organes.png) ![Muscles](rendus/muscles.png)
+![Squelette](rendus/squelette.png) ![Système sanguin](rendus/sanguin.png) ![Système nerveux](rendus/nerveux.png) ![Organes](rendus/organes.png) ![Muscles](rendus/muscles.png) ![Peau](rendus/peau.png)
 
 **En ligne :** https://saidnajah.github.io/corps-humain-xr/
 
 ## Fonctionnalités
 
 - **Couches** : chaque système est un fichier `.glb` séparé, affiché / masqué par une case à cocher,
-  avec un curseur d'**opacité** (pour voir à travers la peau ou les muscles quand ils seront ajoutés).
+  avec un curseur d'**opacité** (pour voir à travers la peau ou les muscles).
 - **Système sanguin** : cœur qui bat (≈ 72 / min, bouton pour l'arrêter), filtre **Cœur / Artères / Veines**.
 - **Système nerveux** : hémisphères à circonvolutions découpés en lobes colorés (frontal, pariétal, temporal,
   occipital), cervelet, tronc cérébral, nerfs optiques, moelle dans le canal vertébral, queue de cheval,
@@ -85,18 +85,20 @@ Tout le modèle est **généré par script** : rien n'est sculpté à la main, i
 | `blender/commun.py` | outils de modélisation : ellipsoïdes, tubes lissés, plaques, remaillage voxel + lissage + allègement, matériaux |
 | `blender/systemes/squelette.py` | le squelette (≈ 1,75 m) |
 | `blender/systemes/sanguin.py` | le cœur et les vaisseaux, calés sur les repères du squelette |
+| `blender/systemes/peau.py` | enveloppe calculée à partir des autres couches : réunion, remaillage en volume, gonflement de l'épaisseur des tissus sous-cutanés, lissage, découpe par région |
 | `blender/systemes/muscles.py` | muscles fusiformes tendus d'os en os et nappes posées sur le squelette par lancer de rayons, puis repoussés hors des os |
 | `blender/systemes/organes.py` | organes placés dans les cavités du squelette et autour des vaisseaux ; poumons remplis dans la cage puis lissés |
 | `blender/systemes/nerveux.py` | encéphale (relief de sillons par bruit, découpe en lobes), moelle dans le canal vertébral, nerfs |
 | `modeles/squelette.glb` | squelette, glTF compressé Draco (≈ 0,8 Mo, ≈ 220 000 triangles) |
 | `modeles/sanguin.glb` | système sanguin (≈ 0,2 Mo, ≈ 53 000 triangles) |
+| `modeles/peau.glb` | peau (≈ 0,2 Mo, ≈ 70 000 triangles) |
 | `modeles/muscles.glb` | muscles (≈ 0,5 Mo, ≈ 138 000 triangles) |
 | `modeles/organes.glb` | organes (≈ 0,2 Mo, ≈ 49 000 triangles) |
 | `modeles/nerveux.glb` | système nerveux (≈ 0,4 Mo, ≈ 121 000 triangles) |
 | `modeles/source/corps_humain.blend` | scène Blender complète (Blender 5.3), à ouvrir et retoucher |
 | `rendus/*.png` | aperçus |
 
-Sans argument, le script construit tous les systèmes disponibles (`--systemes squelette,sanguin,nerveux,organes,muscles`) ; la construction complète prend environ 5 minutes.
+Sans argument, le script construit tous les systèmes disponibles (`--systemes squelette,sanguin,nerveux,organes,muscles,peau`) ; la construction complète prend environ 6 minutes. La peau est calculée à partir des autres couches : construisez-la avec elles.
 
 Méthode : chaque os est assemblé à partir de formes simples (ellipsoïdes, tubes à section elliptique,
 plaques épaisses), puis fusionné par un **remaillage voxel**, creusé par des **booléens** (orbites,
@@ -136,6 +138,7 @@ data/sanguin.json     fiches du cœur et des vaisseaux (31 fiches)
 data/nerveux.json     fiches de l'encéphale, de la moelle et des nerfs (19 fiches)
 data/organes.json     fiches des organes (19 fiches)
 data/muscles.json     fiches des muscles et tendons (28 fiches)
+data/peau.json        fiche de la peau
 modeles/              fichiers .glb (un par couche) + source Blender
 blender/              scripts de construction
 rendus/               aperçus
@@ -150,6 +153,7 @@ rendus/               aperçus
 | Système nerveux : affichage, fiches, filtre encéphale / moelle / nerfs, recherche | ✅ testé (Chrome PC) |
 | Organes : affichage, fiches, filtre par appareil, recherche | ✅ testé (Chrome PC) |
 | Muscles : affichage, fiches, filtre superficiels / profonds, recherche | ✅ testé (Chrome PC) |
+| Peau : affichage transparent, opacité, fiche, régions | ✅ testé (Chrome PC) |
 | AR sur téléphone Android (hit-test, pose, maquette / taille réelle, sélection au doigt) | ⏳ à tester |
 | AR / VR sur Meta Quest 3 (manettes, panneau 3D, joysticks) | ⏳ à tester |
 

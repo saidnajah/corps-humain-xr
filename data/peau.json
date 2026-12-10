@@ -1,0 +1,10 @@
+{
+  "peau": {
+    "titre": "Peau",
+    "latin": "Cutis",
+    "nombre": "1 organe, environ 1,8 m² et 4 kg chez l'adulte",
+    "role": "Protège le corps contre les chocs, les microbes, la déshydratation et les rayons ultraviolets ; règle la température ; perçoit le toucher, la douleur, le chaud et le froid.",
+    "detail": "C'est le plus grand organe du corps. Elle comporte trois couches : l'épiderme en surface, qui se renouvelle en permanence ; le derme, riche en vaisseaux, en nerfs, en glandes sudoripares et en follicules pileux ; l'hypoderme, couche de graisse qui isole et amortit. Son épaisseur varie de moins de 1 mm (paupières) à plus de 4 mm (plante des pieds). Sur ce modèle, l'enveloppe inclut l'hypoderme, plus épais sur le tronc qu'aux mains, aux pieds et au visage.",
+    "anecdote": "L'épiderme se renouvelle entièrement en environ un mois : nous perdons chaque jour des millions de cellules mortes."
+  }
+}
