@@ -92,7 +92,7 @@ def epaisseur(p):
 
 def construire(parent_coll):
     coll = collection("Peau", parent_coll)
-    m_peau = materiau("Peau", (0.78, 0.57, 0.45), rugosite=0.6, sss=0.15)
+    m_peau = materiau("Peau", (0.60, 0.33, 0.21), rugosite=0.55, sss=0.15)   # teinte chair (linéaire)
     racine = vide("Peau", coll, props={"systeme": "peau"})
     reg = {cle: vide(f"Peau_{cle}", coll, racine, {"region": cle})
            for cle in ("tete", "thorax", "abdomen", "bassin", "membre_sup", "membre_inf")}

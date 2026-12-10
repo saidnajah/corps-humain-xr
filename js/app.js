@@ -399,8 +399,10 @@ const raycaster = new THREE.Raycaster();
 const pointeur = new THREE.Vector2();
 let appui = null;
 
+// une couche très transparente ne bloque pas les clics ; la peau seulement quand elle est presque opaque,
+// pour pouvoir choisir les organes à travers elle
 function cibles() {
-  return etat.meshes.filter((m) => m.visible && m.userData.couche.opacite > 0.25);
+  return etat.meshes.filter((m) => m.visible && m.userData.couche.opacite > (m.userData.couche.def.id === 'peau' ? 0.6 : 0.25));
 }
 function toucher(rc) {
   const hit = rc.intersectObjects(cibles(), false)[0];

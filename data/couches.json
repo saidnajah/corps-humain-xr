@@ -76,11 +76,11 @@
   {
     "id": "peau",
     "nom": "Peau",
-    "description": "Enveloppe du corps, transparente par défaut : montez l'opacité pour la voir.",
+    "description": "Enveloppe du corps, semi-transparente par défaut : montez l'opacité pour la rendre opaque.",
     "fichier": "modeles/peau.glb",
     "fiches": "data/peau.json",
     "couleur": "#e8b896",
     "disponible": true,
-    "opacite": 25
+    "opacite": 40
   }
 ]

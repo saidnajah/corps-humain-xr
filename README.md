@@ -13,7 +13,7 @@ Le corps est construit **couche par couche** dans Blender, par script :
 | 3 | **Système nerveux** (encéphale en 4 lobes, cervelet, tronc cérébral, moelle, 33 pièces) | ✅ disponible |
 | 4 | **Organes** (appareils respiratoire, digestif et urinaire, thyroïde, surrénales : 25 pièces) | ✅ disponible |
 | 5 | **Muscles** (61 pièces : tête et cou, tronc, diaphragme, membres) | ✅ disponible |
-| 6 | **Peau** (enveloppe découpée en 8 zones, transparente par défaut) | ✅ disponible |
+| 6 | **Peau** (enveloppe découpée en 8 zones, semi-transparente par défaut (40 %) ; les clics la traversent tant qu’elle n’est pas presque opaque) | ✅ disponible |
 
 ![Squelette](rendus/squelette.png) ![Système sanguin](rendus/sanguin.png) ![Système nerveux](rendus/nerveux.png) ![Organes](rendus/organes.png) ![Muscles](rendus/muscles.png) ![Peau](rendus/peau.png)
 
