@@ -424,6 +424,45 @@ const arBtn = ARButton.createButton(renderer, {
 arBtn.classList.add('primary');
 xrbtns.append(arBtn, vrBtn);
 
+// ------------------------------------------------------------------ AR sans WebXR
+// iPhone / iPad : Safari ne gère pas l'AR en WebXR ; on propose AR Quick Look avec des fichiers USDZ.
+// Autres appareils sans AR (PC) : un QR code pour ouvrir le site sur un téléphone.
+const COUCHES_AR = [
+  ['corps', 'Corps sans peau', 'organes'], ['squelette', 'Squelette', 'squelette'],
+  ['sanguin', 'Système sanguin', 'sanguin'], ['nerveux', 'Système nerveux', 'nerveux'],
+  ['organes', 'Organes', 'organes'], ['muscles', 'Muscles', 'muscles'], ['peau', 'Peau', 'peau'],
+];
+const quickLook = !!document.createElement('a').relList?.supports?.('ar');
+for (const [fichier, nom, vignette] of COUCHES_AR) {
+  const a = document.createElement('a');
+  a.rel = 'ar';                                  // l'image doit être le premier enfant du lien
+  a.href = `modeles/ar/${fichier}.usdz`;
+  a.innerHTML = `<img src="img/${vignette}.jpg" alt=""><span>${nom}</span>`;
+  $('arListe').append(a);
+}
+function ouvrirMenuAR() {
+  $('arIOS').hidden = !quickLook;
+  $('arPC').hidden = quickLook;
+  $('arMenu').hidden = false;
+}
+$('arMenuFermer').addEventListener('click', () => { $('arMenu').hidden = true; });
+(async () => {
+  let webxrAR = false;
+  try { webxrAR = !!(await navigator.xr?.isSessionSupported('immersive-ar')); } catch { /* non géré */ }
+  if (webxrAR) return;                       // Android : le bouton AR WebXR reste
+  const b = document.createElement('button');
+  b.className = 'primary';
+  b.id = 'btnARMenu';
+  b.textContent = 'AR';
+  b.style.cssText = vrBtn.style.cssText;   // même apparence que les boutons WebXR
+  b.style.display = '';
+  b.style.opacity = '1';
+  b.style.cursor = 'pointer';
+  b.style.background = 'rgba(31, 111, 235, 0.85)';
+  b.addEventListener('click', ouvrirMenuAR);
+  arBtn.replaceWith(b);
+})();
+
 // réticule de pose (AR)
 const reticule = new THREE.Mesh(new THREE.RingGeometry(0.07, 0.09, 40).rotateX(-Math.PI / 2),
   new THREE.MeshBasicMaterial({ color: 0x58a6ff }));

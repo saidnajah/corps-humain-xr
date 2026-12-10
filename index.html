@@ -69,6 +69,25 @@
     </div>
   </section>
 
+  <section id="arMenu" class="carte" hidden>
+    <button class="icone fermer" id="arMenuFermer" aria-label="Fermer">×</button>
+    <h2>Réalité augmentée</h2>
+    <div id="arIOS" hidden>
+      <p>Touchez une couche : elle s'ouvre en AR. Visez le sol pour poser le corps, pincez pour changer
+        sa taille, faites-le tourner avec deux doigts.</p>
+      <div id="arListe" class="ar-liste"></div>
+    </div>
+    <div id="arPC" hidden>
+      <p>Votre appareil ne gère pas l'AR. Scannez ce code avec un téléphone pour ouvrir le site :</p>
+      <img id="arQR" src="img/qr.svg" alt="QR code vers le site" width="168" height="168">
+      <ul>
+        <li><b>Android</b> (Chrome) : bouton « AR » en bas de l'écran. Le corps se pose sur le sol, avec les
+          couches, les fiches et les animations.</li>
+        <li><b>iPhone, iPad</b> (Safari) : bouton « AR », puis choisissez une couche.</li>
+      </ul>
+    </div>
+  </section>
+
   <div id="chargement" class="carte">Chargement du modèle…</div>
   <div id="xrbtns"></div>
 </div>

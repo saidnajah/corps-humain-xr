@@ -1,7 +1,8 @@
 # Corps humain XR — anatomie couche par couche
 
 Modèle pédagogique interactif du **corps humain**, visible dans le navigateur, en
-**réalité augmentée** (téléphone Android, Meta Quest 3) et en **réalité virtuelle** (WebXR).
+**réalité augmentée** (téléphone Android et Meta Quest 3 en WebXR, iPhone et iPad avec AR Quick Look)
+et en **réalité virtuelle** (WebXR).
 
 Le corps est construit **couche par couche** dans Blender, par script :
 
@@ -54,6 +55,11 @@ Le corps est construit **couche par couche** dans Blender, par script :
 - **AR (téléphone / Quest)** : détection du sol (hit-test WebXR), réticule pour poser le squelette,
   **maquette** (échelle 0,3) ou **taille réelle** (1,75 m), **Replacer**. Sur téléphone, l'interface
   HTML reste affichée par-dessus la caméra (dom-overlay).
+- **AR sur iPhone / iPad** : Safari ne gère pas l'AR en WebXR. Le bouton « AR » ouvre une liste de
+  couches (corps sans peau, squelette, sang, nerfs, organes, muscles, peau) ; chacune s'ouvre dans
+  **AR Quick Look** d'Apple (fichiers USDZ), à taille réelle, posée sur le sol. Pas de fiches ni
+  d'animations dans ce mode.
+- **Sur PC** : le bouton « AR » affiche un **QR code** pour ouvrir le site sur un téléphone.
 - **VR (casque)** : le squelette est posé devant vous ; gâchette = choisir un os, panneau d'information
   3D, joystick gauche/droite = tourner le corps, haut/bas = vue éclatée, poignée = isoler.
 
@@ -77,7 +83,8 @@ Puis ouvrir `http://localhost:8765` dans le navigateur du casque et appuyer sur 
 **Sur téléphone Android** : WebXR exige HTTPS. Le plus simple est la version en ligne (GitHub Pages).
 En Wi-Fi local (`http://<IP-du-PC>:8765`), dans Chrome : `chrome://flags/#unsafely-treat-insecure-origin-as-secure`
 → ajouter `http://<IP-du-PC>:8765` → **Enabled** → **Relaunch**.
-iPhone / iPad : Safari ne gère pas WebXR ; la vue 3D (sans AR) fonctionne.
+iPhone / iPad : Safari ne gère pas WebXR ; la vue 3D fonctionne et le bouton « AR » propose AR Quick Look
+(fichiers `modeles/ar/*.usdz`).
 
 ## Modèle 3D (Blender)
 
@@ -103,10 +110,17 @@ Tout le modèle est **généré par script** : rien n'est sculpté à la main, i
 | `modeles/muscles.glb` | muscles (≈ 0,5 Mo, ≈ 138 000 triangles) |
 | `modeles/organes.glb` | organes (≈ 0,2 Mo, ≈ 49 000 triangles) |
 | `modeles/nerveux.glb` | système nerveux (≈ 0,4 Mo, ≈ 121 000 triangles) |
+| `modeles/ar/*.usdz` | une couche par fichier pour AR Quick Look (iPhone, iPad), allégée (0,7 à 2,4 Mo) |
 | `modeles/source/corps_humain.blend` | scène Blender complète (Blender 5.3), à ouvrir et retoucher |
 | `rendus/*.png` | aperçus |
 
 Sans argument, le script construit tous les systèmes disponibles (`--systemes squelette,sanguin,nerveux,organes,muscles,peau`) ; la construction complète prend environ 6 minutes. La peau est calculée à partir des autres couches : construisez-la avec elles.
+
+Fichiers USDZ pour l'iPhone, à refaire après chaque construction :
+
+```
+blender -b modeles/source/corps_humain.blend -P blender/exporter_usdz.py
+```
 
 Méthode : chaque os est assemblé à partir de formes simples (ellipsoïdes, tubes à section elliptique,
 plaques épaisses), puis fusionné par un **remaillage voxel**, creusé par des **booléens** (orbites,
@@ -148,6 +162,8 @@ data/organes.json     fiches des organes (19 fiches)
 data/muscles.json     fiches des muscles et tendons (28 fiches)
 data/peau.json        fiche de la peau
 modeles/              fichiers .glb (un par couche) + source Blender
+modeles/ar/           fichiers .usdz pour AR Quick Look (iPhone, iPad)
+img/                  QR code du site, vignettes du menu AR
 blender/              scripts de construction
 rendus/               aperçus
 ```
@@ -165,6 +181,8 @@ rendus/               aperçus
 | Animations : respiration, contraction d'un muscle | ✅ testé (Chrome PC) |
 | AR sur téléphone Android (hit-test, pose, maquette / taille réelle, sélection au doigt) | ⏳ à tester |
 | AR / VR sur Meta Quest 3 (manettes, panneau 3D, joysticks) | ⏳ à tester |
+| AR sur iPhone / iPad (AR Quick Look) | ⏳ à tester (fichiers USDZ vérifiés : axe Y, mètres, noms ASCII) |
+| Menu AR sur PC (QR code) | ✅ testé (Chrome PC) |
 
 ## Avertissement
 
