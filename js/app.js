@@ -59,7 +59,7 @@ const FOND = new THREE.Color(0x0d1117);
 scene.background = FOND;
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
-scene.environmentIntensity = 0.6;
+scene.environmentIntensity = 0.5;
 
 const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.01, 50);
 const VUE_INITIALE = { pos: new THREE.Vector3(1.1, 1.35, 3.0), cible: new THREE.Vector3(0, 0.92, 0) };
@@ -76,7 +76,7 @@ controls.minDistance = 0.15;
 controls.maxDistance = 8;
 controls.update();
 
-scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a2118, 0.5));
+scene.add(new THREE.HemisphereLight(0xdfe8ff, 0x2a2118, 0.4));
 const soleil = new THREE.DirectionalLight(0xffffff, 1.1);
 soleil.position.set(1.5, 3, 2);
 scene.add(soleil);
@@ -93,6 +93,34 @@ sol.add(grille);
 scene.add(sol);
 scene.add(joueur);
 
+// éclairage du corps (suit le corps) : projecteur d'examen, contre-jour bleuté qui détache la silhouette
+// du décor, ombre douce au sol qui l'ancre dans la salle
+const eclairage = new THREE.Group();
+eclairage.name = 'Eclairage_corps';
+const projecteur = new THREE.SpotLight(0xfff6ec, 7, 0, 0.55, 0.75, 1);
+projecteur.position.set(0, 2.5, 0.35);
+projecteur.target.position.set(0, 0.9, 0.05);
+const contreJour = new THREE.DirectionalLight(0xcfe0ff, 0.9);
+contreJour.position.set(-1.2, 2.4, -2.2);
+contreJour.target.position.set(0, 1, 0);
+const toileOmbre = document.createElement('canvas');
+toileOmbre.width = toileOmbre.height = 128;
+{
+  const g = toileOmbre.getContext('2d');
+  const d = g.createRadialGradient(64, 64, 0, 64, 64, 64);
+  d.addColorStop(0, 'rgba(0,0,0,0.55)');
+  d.addColorStop(0.5, 'rgba(0,0,0,0.25)');
+  d.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = d;
+  g.fillRect(0, 0, 128, 128);
+}
+const ombre = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.8).rotateX(-Math.PI / 2),
+  new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(toileOmbre), transparent: true, depthWrite: false }));
+ombre.position.y = 0.004;
+ombre.renderOrder = -1;
+eclairage.add(projecteur, projecteur.target, contreJour, contreJour.target, ombre);
+scene.add(eclairage);
+
 // décor : laboratoire d'anatomie (modeles/labo.glb), affiché sur PC et en VR, masqué en AR
 const labo = new THREE.Group();
 labo.name = 'Labo';
@@ -100,6 +128,7 @@ scene.add(labo);
 function majDecor() {
   const ar = etat.xr === 'ar';
   labo.visible = etat.labo && !ar;
+  eclairage.visible = !ar;
   sol.visible = !etat.labo && !ar;
   scene.background = ar ? null : (etat.labo ? FOND_LABO : FOND);
   controls.maxDistance = etat.labo ? 4.2 : 8;   // rester dans la salle
@@ -313,6 +342,7 @@ function selectionner(m) {
   etat.selection = m;
   if (!m) {
     $('fiche').hidden = true;
+    majCadrage();
     arreterContraction();
     etat.isole = false;
     $('btnIsoler').classList.remove('on');
@@ -335,6 +365,7 @@ function selectionner(m) {
   $('btnContracter').hidden = !estContractile(m);
   arreterContraction();
   $('fiche').hidden = false;
+  majCadrage();
   if (etat.isole) appliquerVisibilite();
   majPanneau3D();
   for (const li of $('liste').children) li.classList.toggle('on', li.textContent === info.nom);
@@ -392,7 +423,25 @@ $('replier').addEventListener('click', () => {
   const p = $('panneau');
   p.classList.toggle('replie');
   $('replier').textContent = p.classList.contains('replie') ? '+' : '–';
+  majCadrage();
 });
+
+// Cadrage : le corps est centré dans la partie de l'écran que ne couvrent ni le panneau (à gauche) ni la
+// fiche (à droite) ; sur un petit écran, le panneau démarre replié.
+function majCadrage() {
+  if (etat.xr) return;
+  const W = innerWidth, H = innerHeight;
+  if (W <= 480) { camera.clearViewOffset(); return; }
+  const p = $('panneau'), f = $('fiche');
+  const gauche = p.classList.contains('replie') ? 0 : p.getBoundingClientRect().right;
+  const droite = f.hidden ? W : f.getBoundingClientRect().left;
+  const dx = Math.max(-W / 4, Math.min(W / 4, (gauche + droite) / 2 - W / 2));
+  camera.setViewOffset(W, H, -dx, 0, W, H);
+}
+if (innerWidth < 720) {
+  $('panneau').classList.add('replie');
+  $('replier').textContent = '+';
+}
 
 // ------------------------------------------------------------------ pointage (souris / doigt)
 const raycaster = new THREE.Raycaster();
@@ -1183,6 +1232,7 @@ renderer.setAnimationLoop((t, frame) => {
   animerRespiration(t / 1000);
   animerContraction();
   if (etat.xr === 'vr') majVR();
+  eclairage.position.copy(corps.position);
 
   if (!etat.xr) {
     if (anim) {
@@ -1206,7 +1256,9 @@ addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(innerWidth, innerHeight);
+  majCadrage();
 });
+majCadrage();
 
 demarrer().catch((err) => {
   console.error(err);

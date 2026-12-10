@@ -58,10 +58,10 @@ def image_carrelage():
     n = 128
     rng = np.random.default_rng(3)
     px = np.empty((n, n, 4), np.float32)
-    px[..., :3] = 0.66 + rng.normal(0, 0.012, (n, n, 1))
+    px[..., :3] = 0.48 + rng.normal(0, 0.012, (n, n, 1))
     px[..., 2] += 0.015
     px[..., 3] = 1
-    px[:2, :, :3] = px[:, :2, :3] = 0.45                 # joints
+    px[:2, :, :3] = px[:, :2, :3] = 0.33                 # joints
     im = bpy.data.images.new("Carrelage", n, n)
     im.pixels.foreach_set(px.ravel())
     im.pack()
@@ -174,10 +174,10 @@ def construire():
     coll = bpy.data.collections.new("Labo")
     bpy.context.scene.collection.children.link(coll)
 
-    mur = materiau("Mur", (0.70, 0.76, 0.75), 0.9)
+    mur = materiau("Mur", (0.50, 0.58, 0.60), 0.9)
     plinthe = materiau("Plinthe", (0.12, 0.42, 0.44), 0.6)
-    plafond = materiau("Plafond", (0.80, 0.80, 0.80), 0.9)
-    blanc = materiau("Meuble", (0.84, 0.86, 0.87), 0.45)
+    plafond = materiau("Plafond", (0.70, 0.71, 0.72), 0.9)
+    blanc = materiau("Meuble", (0.78, 0.80, 0.81), 0.45)
     noir = materiau("Plan_de_travail", (0.05, 0.05, 0.06), 0.3)
     verre = materiau("Verre", (0.75, 0.88, 0.90), 0.05, alpha=0.22)
     inox = materiau("Inox", (0.80, 0.81, 0.83), 0.3, metal=1.0)
@@ -210,6 +210,16 @@ def construire():
         boite(plinthe, ((X0 + X1) / 2, Y0 + 0.01, z), (X1 - X0, 0.02, hz))
         boite(plinthe, (X0 + 0.01, (Y0 + Y1) / 2, z), (0.02, Y1 - Y0, hz))
         boite(plinthe, (X1 - 0.01, (Y0 + Y1) / 2, z), (0.02, Y1 - Y0, hz))
+
+    # --- lampe d'examen (scialytique) au-dessus du corps : elle « justifie » le projecteur de l'application
+    lx, ly, lz = 0.0, -0.35, 2.55
+    cylindre(inox, (lx, ly, (lz + H) / 2 + 0.06), 0.02, 0.02, H - lz - 0.1, 12)
+    cylindre(inox, (lx, ly, lz + 0.06), 0.06, 0.06, 0.06, 16)
+    cylindre(blanc, (lx, ly, lz), 0.34, 0.30, 0.08, 40)
+    cylindre(lumiere, (lx, ly, lz - 0.042), 0.27, 0.27, 0.006, 40)
+    for k in range(6):
+        a = k * math.pi / 3
+        cylindre(inox, (lx + 0.16 * math.cos(a), ly + 0.16 * math.sin(a), lz - 0.046), 0.05, 0.05, 0.004, 16)
 
     # --- dalles lumineuses
     for x in (-1.6, 1.6):
