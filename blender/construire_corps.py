@@ -25,7 +25,7 @@ sys.path[:0] = [ICI, os.path.join(ICI, "systemes")]
 
 from commun import collection, nettoyer_scene  # noqa: E402
 
-SYSTEMES_CONNUS = ["squelette", "sanguin", "nerveux", "organes"]   # à venir : muscles, peau
+SYSTEMES_CONNUS = ["squelette", "sanguin", "nerveux", "organes", "muscles"]   # à venir : peau
 
 
 def arguments():

@@ -67,7 +67,11 @@
     "fichier": "modeles/muscles.glb",
     "fiches": "data/muscles.json",
     "couleur": "#b8443c",
-    "disponible": false
+    "disponible": true,
+    "types": [
+      { "id": "superficiel", "nom": "Superficiels" },
+      { "id": "profond", "nom": "Profonds" }
+    ]
   },
   {
     "id": "peau",

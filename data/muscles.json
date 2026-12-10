@@ -1,0 +1,226 @@
+{
+  "sterno_cleido_mastoidien": {
+    "titre": "Sterno-cléido-mastoïdien",
+    "latin": "Musculus sternocleidomastoideus",
+    "nombre": "2",
+    "role": "Tourne la tête du côté opposé et l'incline de son côté ; les deux ensemble fléchissent le cou.",
+    "detail": "Il naît par deux chefs, sur le manubrium du sternum et sur le tiers médial de la clavicule, et se termine sur le processus mastoïde, derrière l'oreille. Il forme un relief oblique bien visible sur le côté du cou.",
+    "anecdote": "Le torticolis congénital du nourrisson est souvent dû à un raccourcissement de ce muscle."
+  },
+  "masseter": {
+    "titre": "Masséter",
+    "latin": "Musculus masseter",
+    "nombre": "2",
+    "role": "Élève la mandibule : c'est le principal muscle de la mastication.",
+    "detail": "Il est tendu de l'arcade zygomatique à la face latérale de l'angle de la mandibule. On le sent se contracter sous la joue en serrant les dents.",
+    "anecdote": "Rapporté à sa taille, c'est l'un des muscles les plus puissants du corps."
+  },
+  "grand_pectoral": {
+    "titre": "Grand pectoral",
+    "latin": "Musculus pectoralis major",
+    "nombre": "2",
+    "role": "Rapproche le bras du tronc, le tourne vers l'intérieur et le porte en avant.",
+    "detail": "Ce muscle en éventail naît de la clavicule, du sternum et des cartilages costaux. Ses fibres convergent vers un tendon qui s'insère sur l'humérus, près du sillon intertuberculaire. Il forme la paroi antérieure de l'aisselle.",
+    "anecdote": "C'est un muscle clé des pompes et du développé couché."
+  },
+  "trapeze": {
+    "titre": "Trapèze",
+    "latin": "Musculus trapezius",
+    "nombre": "2 (ensemble, ils dessinent un losange)",
+    "role": "Élève, rapproche et abaisse la scapula ; soutient l'épaule et participe à l'extension de la tête.",
+    "detail": "Il naît de l'os occipital et des processus épineux des vertèbres cervicales et thoraciques. Il se termine sur la clavicule, l'acromion et l'épine de la scapula. On distingue des fibres supérieures, moyennes et inférieures, aux actions différentes.",
+    "anecdote": "C'est la partie supérieure de ce muscle que l'on contracte en haussant les épaules."
+  },
+  "grand_dorsal": {
+    "titre": "Grand dorsal",
+    "latin": "Musculus latissimus dorsi",
+    "nombre": "2",
+    "role": "Ramène le bras en arrière et vers le bas, et le tourne vers l'intérieur.",
+    "detail": "C'est le muscle le plus large du corps. Il naît des processus épineux des vertèbres thoraciques basses et lombaires (par le fascia thoraco-lombaire) et de la crête iliaque. Il monte vers l'aisselle, dont il forme la paroi postérieure, et se termine sur l'humérus.",
+    "anecdote": "Il est très sollicité lors des tractions et en natation."
+  },
+  "erecteurs_rachis": {
+    "titre": "Muscles érecteurs du rachis",
+    "latin": "Musculus erector spinae",
+    "nombre": "2 colonnes (iliocostal, longissimus, épineux)",
+    "role": "Redressent et maintiennent la colonne vertébrale, et l'inclinent sur le côté.",
+    "detail": "Ce sont des muscles profonds formés de trois colonnes. Ils s'étendent du sacrum et de la crête iliaque jusqu'aux côtes, aux vertèbres et au crâne, de part et d'autre des processus épineux.",
+    "anecdote": "Ils travaillent en permanence pour maintenir la posture debout."
+  },
+  "droit_abdomen": {
+    "titre": "Droit de l'abdomen",
+    "latin": "Musculus rectus abdominis",
+    "nombre": "2 (séparés par la ligne blanche)",
+    "role": "Fléchit le tronc vers l'avant et comprime l'abdomen.",
+    "detail": "Il est tendu verticalement du pubis jusqu'aux cartilages des côtes 5 à 7 et au processus xiphoïde. Des intersections tendineuses le découpent en plusieurs ventres. Il est entouré par la gaine des droits.",
+    "anecdote": "Les intersections tendineuses dessinent les « tablettes de chocolat » quand la graisse sous la peau est faible."
+  },
+  "oblique_externe": {
+    "titre": "Oblique externe de l'abdomen",
+    "latin": "Musculus obliquus externus abdominis",
+    "nombre": "2",
+    "role": "Fait tourner et incliner le tronc, et comprime l'abdomen.",
+    "detail": "C'est le plus superficiel des muscles larges de l'abdomen. Il naît des huit dernières côtes, et ses fibres descendent obliquement vers l'avant, comme des mains dans les poches. Il se termine sur la crête iliaque et sur la ligne blanche. Son bord inférieur forme le ligament inguinal.",
+    "anecdote": "Sous lui se trouvent l'oblique interne et le transverse, qui ne sont pas représentés ici."
+  },
+  "diaphragme": {
+    "titre": "Diaphragme",
+    "latin": "Diaphragma",
+    "nombre": "1",
+    "role": "Principal muscle de l'inspiration : en se contractant, il s'abaisse et fait entrer l'air dans les poumons.",
+    "detail": "Ce muscle en forme de double coupole sépare le thorax de l'abdomen. Il s'attache sur le sternum, les côtes basses et les vertèbres lombaires, et son centre est un tendon. Il est traversé par l'œsophage, l'aorte et la veine cave inférieure. La coupole droite est plus haute, soulevée par le foie.",
+    "anecdote": "Le hoquet est dû à des contractions brusques et involontaires du diaphragme."
+  },
+  "deltoide": {
+    "titre": "Deltoïde",
+    "latin": "Musculus deltoideus",
+    "nombre": "2 (3 faisceaux chacun : antérieur, moyen, postérieur)",
+    "role": "Écarte le bras du corps (abduction) ; ses faisceaux avant et arrière le portent en avant ou en arrière.",
+    "detail": "Il donne à l'épaule sa forme arrondie. Il naît de la clavicule, de l'acromion et de l'épine de la scapula, puis converge vers la tubérosité deltoïdienne de l'humérus.",
+    "anecdote": "Son nom vient de sa forme triangulaire, comme la lettre grecque delta (Δ)."
+  },
+  "biceps_brachial": {
+    "titre": "Biceps brachial",
+    "latin": "Musculus biceps brachii",
+    "nombre": "2 (2 chefs chacun : long et court)",
+    "role": "Fléchit le coude et tourne l'avant-bras paume vers le haut (supination).",
+    "detail": "Son chef long naît au-dessus de la cavité glénoïdale, son chef court du processus coracoïde. Ils se rejoignent en un ventre à l'avant du bras et se terminent par un tendon sur la tubérosité du radius.",
+    "anecdote": "C'est un supinateur puissant : c'est lui qu'on utilise pour visser avec la main droite."
+  },
+  "brachial": {
+    "titre": "Brachial",
+    "latin": "Musculus brachialis",
+    "nombre": "2",
+    "role": "Principal fléchisseur du coude, quelle que soit la position de l'avant-bras.",
+    "detail": "C'est un muscle profond situé sous le biceps. Il naît de la moitié inférieure de la face antérieure de l'humérus et se termine sur l'ulna, juste sous le coude.",
+    "anecdote": "Moins connu que le biceps, il fournit pourtant l'essentiel de la force de flexion du coude."
+  },
+  "triceps_brachial": {
+    "titre": "Triceps brachial",
+    "latin": "Musculus triceps brachii",
+    "nombre": "2 (3 chefs chacun)",
+    "role": "Étend le coude.",
+    "detail": "Il occupe toute la face postérieure du bras. Son chef long naît sous la cavité glénoïdale, ses chefs latéral et médial sur l'humérus. Il se termine par un tendon commun sur l'olécrâne de l'ulna.",
+    "anecdote": "Il représente environ les deux tiers du volume musculaire du bras."
+  },
+  "brachioradial": {
+    "titre": "Brachioradial",
+    "latin": "Musculus brachioradialis",
+    "nombre": "2",
+    "role": "Fléchit le coude, surtout quand le pouce est dirigé vers le haut.",
+    "detail": "Il naît du bord latéral de l'humérus, au-dessus du coude, et descend le long du bord externe de l'avant-bras jusqu'au processus styloïde du radius.",
+    "anecdote": "Il se contracte nettement quand on porte un verre à la bouche."
+  },
+  "flechisseurs_avant_bras": {
+    "titre": "Muscles fléchisseurs de l'avant-bras",
+    "latin": "Musculi flexores antebrachii",
+    "nombre": "8 muscles de chaque côté, regroupés ici",
+    "role": "Fléchissent le poignet et les doigts, et participent à la pronation.",
+    "detail": "Ils occupent la face antérieure de l'avant-bras. La plupart naissent de l'épicondyle médial de l'humérus. Leurs tendons passent dans le canal carpien pour atteindre les doigts.",
+    "anecdote": "Leur surmenage provoque l'« épicondylite médiale », dite aussi coude du golfeur."
+  },
+  "extenseurs_avant_bras": {
+    "titre": "Muscles extenseurs de l'avant-bras",
+    "latin": "Musculi extensores antebrachii",
+    "nombre": "Une dizaine de muscles de chaque côté, regroupés ici",
+    "role": "Étendent le poignet et les doigts.",
+    "detail": "Ils occupent la face postérieure de l'avant-bras. Beaucoup naissent de l'épicondyle latéral de l'humérus. Leurs tendons passent sur le dos du poignet.",
+    "anecdote": "Leur inflammation au niveau du coude est appelée « tennis-elbow »."
+  },
+  "grand_fessier": {
+    "titre": "Grand fessier",
+    "latin": "Musculus gluteus maximus",
+    "nombre": "2",
+    "role": "Étend la hanche et la tourne vers l'extérieur : il permet de se relever, de monter les escaliers et de courir.",
+    "detail": "C'est le muscle le plus volumineux du corps. Il naît de la partie postérieure de l'os coxal, du sacrum et du coccyx, et se termine sur le fémur et sur la bandelette ilio-tibiale.",
+    "anecdote": "Son grand volume est lié à la station debout et à la marche sur deux jambes."
+  },
+  "moyen_fessier": {
+    "titre": "Moyen fessier",
+    "latin": "Musculus gluteus medius",
+    "nombre": "2",
+    "role": "Écarte la cuisse et stabilise le bassin lors de la marche.",
+    "detail": "Il est en partie recouvert par le grand fessier. Il naît de la face externe de l'aile iliaque et se termine sur le grand trochanter du fémur.",
+    "anecdote": "S'il est faible, le bassin bascule du côté opposé à chaque pas : c'est le signe de Trendelenburg."
+  },
+  "quadriceps": {
+    "titre": "Quadriceps fémoral",
+    "latin": "Musculus quadriceps femoris",
+    "nombre": "2 (4 chefs chacun : droit fémoral, vastes latéral, médial et intermédiaire)",
+    "role": "Étend le genou ; le droit fémoral fléchit aussi la hanche.",
+    "detail": "Il occupe la face antérieure de la cuisse. Le droit fémoral naît de l'os coxal, les trois vastes du fémur. Ils se rejoignent sur un tendon commun qui englobe la patella et se poursuit par le ligament patellaire jusqu'au tibia. Le vaste intermédiaire, profond, n'est pas représenté.",
+    "anecdote": "C'est l'un des muscles les plus puissants du corps, essentiel pour sauter et monter les escaliers."
+  },
+  "ligament_patellaire": {
+    "titre": "Tendon quadricipital et ligament patellaire",
+    "latin": "Tendo quadricipitis, ligamentum patellae",
+    "nombre": "2",
+    "role": "Transmettent la force du quadriceps au tibia, par l'intermédiaire de la patella.",
+    "detail": "Le tendon du quadriceps s'insère sur le bord supérieur de la patella. Le ligament patellaire part de sa pointe et se termine sur la tubérosité tibiale.",
+    "anecdote": "C'est sur le ligament patellaire que le médecin tape pour déclencher le réflexe rotulien."
+  },
+  "sartorius": {
+    "titre": "Sartorius (couturier)",
+    "latin": "Musculus sartorius",
+    "nombre": "2",
+    "role": "Fléchit la hanche et le genou et tourne la cuisse vers l'extérieur.",
+    "detail": "C'est le muscle le plus long du corps. Il descend en écharpe de l'épine iliaque antérosupérieure jusqu'à la face médiale du tibia, en croisant la cuisse.",
+    "anecdote": "Il doit son nom aux tailleurs, qui cousaient assis jambes croisées, position qu'il permet de prendre."
+  },
+  "adducteurs": {
+    "titre": "Muscles adducteurs de la cuisse",
+    "latin": "Musculi adductores",
+    "nombre": "5 muscles de chaque côté, regroupés ici",
+    "role": "Rapprochent les cuisses l'une de l'autre.",
+    "detail": "Ils occupent la face médiale de la cuisse. Ils naissent du pubis et de l'ischion, et se terminent le long du fémur. Le gracile, le plus mince, descend jusqu'au tibia.",
+    "anecdote": "Une élongation de ces muscles est fréquente chez les footballeurs."
+  },
+  "ischio_jambiers": {
+    "titre": "Ischio-jambiers",
+    "latin": "Musculi ischiocrurales",
+    "nombre": "3 muscles de chaque côté (biceps fémoral, semi-tendineux, semi-membraneux)",
+    "role": "Fléchissent le genou et étendent la hanche.",
+    "detail": "Ils occupent la face postérieure de la cuisse. Ils naissent de la tubérosité ischiatique. Le biceps fémoral se termine sur la tête de la fibula, et les deux autres sur la face médiale du tibia.",
+    "anecdote": "Leur raideur limite la capacité à toucher ses pieds jambes tendues."
+  },
+  "gastrocnemien": {
+    "titre": "Gastrocnémien (jumeaux)",
+    "latin": "Musculus gastrocnemius",
+    "nombre": "2 (2 chefs chacun : médial et latéral)",
+    "role": "Étend la cheville (pointe du pied) et participe à la flexion du genou.",
+    "detail": "Il forme le relief du mollet. Ses deux chefs naissent des condyles du fémur. Ils se rejoignent sur le tendon calcanéen, qui se termine sur le calcanéus.",
+    "anecdote": "Avec le soléaire, il forme le triceps sural."
+  },
+  "soleaire": {
+    "titre": "Soléaire",
+    "latin": "Musculus soleus",
+    "nombre": "2",
+    "role": "Étend la cheville ; c'est un muscle de posture, actif en station debout.",
+    "detail": "Il est situé sous le gastrocnémien. Il naît du tibia et de la fibula et rejoint le tendon calcanéen.",
+    "anecdote": "Ses contractions aident à faire remonter le sang veineux vers le cœur : on parle de « cœur périphérique »."
+  },
+  "tendon_calcaneen": {
+    "titre": "Tendon calcanéen (d'Achille)",
+    "latin": "Tendo calcaneus",
+    "nombre": "2",
+    "role": "Transmet la force du triceps sural au calcanéus pour soulever le talon.",
+    "detail": "C'est le tendon le plus épais et le plus résistant du corps. Il se forme à mi-jambe par la réunion des tendons du gastrocnémien et du soléaire.",
+    "anecdote": "Son nom vient du héros grec Achille, vulnérable seulement au talon."
+  },
+  "tibial_anterieur": {
+    "titre": "Tibial antérieur",
+    "latin": "Musculus tibialis anterior",
+    "nombre": "2",
+    "role": "Relève le pied (flexion dorsale) et le tourne vers l'intérieur.",
+    "detail": "Il longe le bord externe du tibia, sur la face antérieure de la jambe. Son tendon passe devant la cheville et se termine sur le bord médial du pied.",
+    "anecdote": "Il empêche le pied de « claquer » au sol après la pose du talon."
+  },
+  "long_fibulaire": {
+    "titre": "Long fibulaire",
+    "latin": "Musculus fibularis longus",
+    "nombre": "2",
+    "role": "Tourne la plante du pied vers l'extérieur et participe à l'extension de la cheville.",
+    "detail": "Il longe la fibula, sur la face latérale de la jambe. Son tendon passe derrière la malléole latérale puis traverse la plante du pied.",
+    "anecdote": "Il protège la cheville contre les entorses en retournement."
+  }
+}

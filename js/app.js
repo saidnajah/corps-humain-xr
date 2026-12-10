@@ -16,7 +16,8 @@ const REGIONS = [
 ];
 const COULEUR_SELECTION = new THREE.Color(0x3d8bff);
 const NOMS_TYPES = { coeur: 'Cœur', artere: 'Artère', veine: 'Veine', encephale: 'Encéphale', moelle: 'Moelle spinale', nerf: 'Nerf',
-  respiratoire: 'Appareil respiratoire', digestif: 'Appareil digestif', urinaire: 'Appareil urinaire', endocrine: 'Glande endocrine' };
+  respiratoire: 'Appareil respiratoire', digestif: 'Appareil digestif', urinaire: 'Appareil urinaire', endocrine: 'Glande endocrine',
+  superficiel: 'Muscle superficiel', profond: 'Muscle profond' };
 
 // ------------------------------------------------------------------ état
 const etat = {
