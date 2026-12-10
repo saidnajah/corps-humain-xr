@@ -1,0 +1,119 @@
+# Corps humain XR — anatomie couche par couche
+
+Modèle pédagogique interactif du **corps humain**, visible dans le navigateur, en
+**réalité augmentée** (téléphone Android, Meta Quest 3) et en **réalité virtuelle** (WebXR).
+
+Le corps est construit **couche par couche** dans Blender, par script :
+
+| Étape | Couche | État |
+|---|---|---|
+| 1 | **Squelette** (88 pièces : os seuls ou groupes de petits os) | ✅ disponible |
+| 2 | Système sanguin (cœur, artères, veines) | ⏳ à venir |
+| 3 | Système nerveux (encéphale, moelle spinale, nerfs) | ⏳ à venir |
+| 4 | Organes (poumons, foie, estomac, intestins, reins…) | ⏳ à venir |
+| 5 | Muscles | ⏳ à venir |
+| 6 | Peau | ⏳ à venir |
+
+![Squelette](rendus/squelette.png)
+
+**En ligne :** https://saidnajah.github.io/corps-humain-xr/
+
+## Fonctionnalités
+
+- **Couches** : chaque système est un fichier `.glb` séparé, affiché / masqué par une case à cocher,
+  avec un curseur d'**opacité** (pour voir à travers la peau ou les muscles quand ils seront ajoutés).
+- **Régions** : tête, colonne, thorax, bassin, membres supérieurs, membres inférieurs (la caméra cadre la région).
+- **Sélection** : cliquer (ou toucher) un os le met en surbrillance et ouvre sa **fiche**
+  (nom, nom latin, nombre, rôle, description, anecdote). **Isoler** n'affiche que cet os.
+- **Recherche** d'un os par son nom (« fémur », « atlas », « côte 11 »…).
+- **Vue éclatée** progressive, **rotation automatique**, survol à la souris avec le nom de l'os.
+- **AR (téléphone / Quest)** : détection du sol (hit-test WebXR), réticule pour poser le squelette,
+  **maquette** (échelle 0,3) ou **taille réelle** (1,75 m), **Replacer**. Sur téléphone, l'interface
+  HTML reste affichée par-dessus la caméra (dom-overlay).
+- **VR (casque)** : le squelette est posé devant vous ; gâchette = choisir un os, panneau d'information
+  3D, joystick gauche/droite = tourner le corps, haut/bas = vue éclatée, poignée = isoler.
+
+## Lancer
+
+```powershell
+python -m http.server 8765
+```
+
+Puis ouvrir `http://localhost:8765`. (Double-cliquer sur `index.html` ne marche pas : le navigateur
+bloque le chargement des fichiers.)
+
+**Sur Meta Quest** (câble USB, mode développeur activé) :
+
+```powershell
+adb reverse tcp:8765 tcp:8765
+```
+
+Puis ouvrir `http://localhost:8765` dans le navigateur du casque et appuyer sur **START AR** ou **ENTER VR**.
+
+**Sur téléphone Android** : WebXR exige HTTPS. Le plus simple est la version en ligne (GitHub Pages).
+En Wi-Fi local (`http://<IP-du-PC>:8765`), dans Chrome : `chrome://flags/#unsafely-treat-insecure-origin-as-secure`
+→ ajouter `http://<IP-du-PC>:8765` → **Enabled** → **Relaunch**.
+iPhone / iPad : Safari ne gère pas WebXR ; la vue 3D (sans AR) fonctionne.
+
+## Modèle 3D (Blender)
+
+Tout le modèle est **généré par script** : rien n'est sculpté à la main, il se reconstruit à l'identique.
+
+```powershell
+& "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b -P blender/construire_corps.py -- --systemes squelette
+```
+
+| Fichier | Contenu |
+|---|---|
+| `blender/construire_corps.py` | point d'entrée : construit les systèmes demandés, exporte un `.glb` par système, rend un aperçu, enregistre le `.blend` |
+| `blender/commun.py` | outils de modélisation : ellipsoïdes, tubes lissés, plaques, remaillage voxel + lissage + allègement, matériaux |
+| `blender/systemes/squelette.py` | le squelette (≈ 1,75 m) |
+| `modeles/squelette.glb` | export glTF binaire compressé Draco (≈ 0,8 Mo, ≈ 220 000 triangles) |
+| `modeles/source/corps_humain.blend` | scène Blender complète (Blender 5.3), à ouvrir et retoucher |
+| `rendus/squelette.png` | aperçu |
+
+Méthode : chaque os est assemblé à partir de formes simples (ellipsoïdes, tubes à section elliptique,
+plaques épaisses), puis fusionné par un **remaillage voxel**, creusé par des **booléens** (orbites,
+ouverture nasale, cotyle), lissé et allégé pour rester fluide en XR.
+
+Repère : mètres, sujet debout en position anatomique, regard vers −Y dans Blender (vers la caméra dans
+la page), côté gauche du sujet = +X. Hiérarchie : `Squelette` → `Region_<région>` → os.
+Chaque os porte des propriétés personnalisées exportées dans les `extras` glTF :
+`systeme`, `id` (clé de la fiche), `nom`, `region`, `cote` (`G` / `D`).
+
+## Ajouter une couche (étapes suivantes)
+
+1. Écrire `blender/systemes/<couche>.py` avec un dictionnaire `META` (`id`, `nom`, `fichier`) et une
+   fonction `construire(collection_parent)` qui crée les objets (mêmes propriétés `systeme`, `id`, `nom`, `region`, `cote`).
+2. L'ajouter à `SYSTEMES_CONNUS` dans `blender/construire_corps.py`, puis lancer
+   `blender -b -P blender/construire_corps.py -- --systemes squelette,<couche>`.
+3. Écrire les fiches dans `data/<couche>.json` (mêmes champs que `data/squelette.json`).
+4. Dans `data/couches.json`, passer `"disponible": true` pour la couche.
+
+L'application n'a pas besoin d'être modifiée : elle charge toutes les couches disponibles.
+
+## Structure
+
+```
+index.html            page (three.js 0.160 via importmap)
+css/style.css         interface
+js/app.js             scène, couches, sélection, fiches, vue éclatée, WebXR (AR + VR)
+data/couches.json     liste des couches (ordre : de la plus profonde à la plus superficielle)
+data/squelette.json   fiches des os (28 fiches)
+modeles/              fichiers .glb (un par couche) + source Blender
+blender/              scripts de construction
+rendus/               aperçus
+```
+
+## Tests (10 déc. 2026)
+
+| Fonction | Statut |
+|---|---|
+| Chargement, couches, opacité, régions, recherche, sélection, fiche, isoler, vue éclatée | ✅ testé (Chrome PC) |
+| AR sur téléphone Android (hit-test, pose, maquette / taille réelle, sélection au doigt) | ⏳ à tester |
+| AR / VR sur Meta Quest 3 (manettes, panneau 3D, joysticks) | ⏳ à tester |
+
+## Avertissement
+
+Modèle pédagogique simplifié : formes et proportions sont approximatives. Les fiches sont un
+contenu provisoire, à valider par l'enseignant.

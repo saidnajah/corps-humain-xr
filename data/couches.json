@@ -1,0 +1,56 @@
+[
+  {
+    "id": "squelette",
+    "nom": "Squelette",
+    "description": "206 os chez l'adulte : charpente, protection des organes, levier des muscles.",
+    "fichier": "modeles/squelette.glb",
+    "fiches": "data/squelette.json",
+    "couleur": "#e0d4bc",
+    "disponible": true
+  },
+  {
+    "id": "sanguin",
+    "nom": "Système sanguin",
+    "description": "Cœur, artères et veines.",
+    "fichier": "modeles/sanguin.glb",
+    "fiches": "data/sanguin.json",
+    "couleur": "#d64545",
+    "disponible": false
+  },
+  {
+    "id": "nerveux",
+    "nom": "Système nerveux",
+    "description": "Encéphale, moelle spinale et nerfs.",
+    "fichier": "modeles/nerveux.glb",
+    "fiches": "data/nerveux.json",
+    "couleur": "#f2c94c",
+    "disponible": false
+  },
+  {
+    "id": "organes",
+    "nom": "Organes",
+    "description": "Poumons, foie, estomac, intestins, reins…",
+    "fichier": "modeles/organes.glb",
+    "fiches": "data/organes.json",
+    "couleur": "#c9787a",
+    "disponible": false
+  },
+  {
+    "id": "muscles",
+    "nom": "Muscles",
+    "description": "Muscles squelettiques principaux.",
+    "fichier": "modeles/muscles.glb",
+    "fiches": "data/muscles.json",
+    "couleur": "#b8443c",
+    "disponible": false
+  },
+  {
+    "id": "peau",
+    "nom": "Peau",
+    "description": "Enveloppe du corps.",
+    "fichier": "modeles/peau.glb",
+    "fiches": "data/peau.json",
+    "couleur": "#e8b896",
+    "disponible": false
+  }
+]

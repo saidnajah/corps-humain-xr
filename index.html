@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Corps humain XR · Anatomie couche par couche</title>
+<meta name="description" content="Le corps humain en réalité augmentée et virtuelle (WebXR) : squelette, puis systèmes sanguin, nerveux, organes, muscles et peau.">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="ui">
+  <section id="panneau" class="carte">
+    <header>
+      <h1>Corps humain <span class="xr">XR</span><small>Anatomie couche par couche</small></h1>
+      <button id="replier" class="icone" title="Replier le panneau" aria-label="Replier le panneau">–</button>
+    </header>
+    <div id="contenu">
+      <h2>Couches</h2>
+      <ul id="couches"></ul>
+
+      <h2>Régions</h2>
+      <div id="regions" class="puces"></div>
+
+      <h2>Vue</h2>
+      <label class="curseur">Vue éclatée
+        <input id="eclate" type="range" min="0" max="100" value="0">
+      </label>
+      <div class="boutons">
+        <button id="btnRotation" class="b">Rotation auto</button>
+        <button id="btnRecentrer" class="b">Recentrer</button>
+      </div>
+
+      <h2>Rechercher un os</h2>
+      <input id="recherche" type="search" placeholder="fémur, côte, atlas…" autocomplete="off">
+      <ul id="liste"></ul>
+    </div>
+  </section>
+
+  <section id="fiche" class="carte" hidden>
+    <button class="icone fermer" id="ficheFermer" aria-label="Fermer la fiche">×</button>
+    <p class="couche" id="ficheCouche"></p>
+    <h2 id="ficheTitre"></h2>
+    <p class="latin" id="ficheLatin"></p>
+    <dl>
+      <dt>Nombre</dt><dd id="ficheNombre"></dd>
+      <dt>Rôle</dt><dd id="ficheRole"></dd>
+      <dt>Description</dt><dd id="ficheDetail"></dd>
+      <dt>Le savais-tu ?</dt><dd id="ficheAnecdote"></dd>
+    </dl>
+    <div class="boutons">
+      <button id="btnIsoler" class="b">Isoler</button>
+      <button id="btnCentrer" class="b">Centrer</button>
+    </div>
+  </section>
+
+  <div id="bulle" hidden></div>
+
+  <section id="arAide" class="carte" hidden>
+    <p id="arTexte">Bougez lentement le téléphone vers le sol, puis touchez l'écran pour poser le squelette.</p>
+    <div class="boutons">
+      <button id="btnEchelle" class="b">Taille réelle</button>
+      <button id="btnReplacer" class="b">Replacer</button>
+    </div>
+  </section>
+
+  <div id="chargement" class="carte">Chargement du modèle…</div>
+  <div id="xrbtns"></div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

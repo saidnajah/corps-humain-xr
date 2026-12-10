@@ -1,0 +1,226 @@
+{
+  "crane": {
+    "titre": "Crâne",
+    "latin": "Cranium",
+    "nombre": "21 os soudés (8 du neurocrâne, 13 de la face) + la mandibule",
+    "role": "Protège l'encéphale et les organes des sens (yeux, oreilles internes), porte la face et les dents supérieures.",
+    "detail": "Les os du crâne sont unis par des sutures immobiles. Les orbites logent les yeux, l'ouverture piriforme correspond au nez osseux.",
+    "anecdote": "Chez le nourrisson, les fontanelles (zones encore membraneuses) permettent au crâne de se déformer à la naissance puis de grandir avec le cerveau."
+  },
+  "mandibule": {
+    "titre": "Mandibule",
+    "latin": "Mandibula",
+    "nombre": "1 os",
+    "role": "Seul os mobile de la tête : il porte les dents inférieures et permet la mastication et la parole.",
+    "detail": "Elle s'articule avec l'os temporal par l'articulation temporo-mandibulaire (ATM), juste devant l'oreille.",
+    "anecdote": "C'est l'os le plus grand et le plus solide de la face."
+  },
+  "dents": {
+    "titre": "Dents",
+    "latin": "Dentes",
+    "nombre": "32 chez l'adulte (8 incisives, 4 canines, 8 prémolaires, 12 molaires)",
+    "role": "Couper, déchirer et broyer les aliments.",
+    "detail": "Les dents ne sont pas des os : elles sont formées d'émail, de dentine et de pulpe, et sont implantées dans les alvéoles des maxillaires et de la mandibule.",
+    "anecdote": "L'émail dentaire est le tissu le plus dur du corps humain."
+  },
+  "vertebre_cervicale": {
+    "titre": "Vertèbres cervicales",
+    "latin": "Vertebrae cervicales (C1 à C7)",
+    "nombre": "7 vertèbres",
+    "role": "Soutiennent la tête et lui donnent sa mobilité (flexion, rotation).",
+    "detail": "C1 (atlas) porte le crâne ; C2 (axis) possède une dent autour de laquelle l'atlas pivote. Leurs processus transverses sont percés d'un trou où passe l'artère vertébrale.",
+    "anecdote": "Presque tous les mammifères, girafe comprise, ont 7 vertèbres cervicales."
+  },
+  "vertebre_thoracique": {
+    "titre": "Vertèbres thoraciques",
+    "latin": "Vertebrae thoracicae (T1 à T12)",
+    "nombre": "12 vertèbres",
+    "role": "Forment l'arrière de la cage thoracique et s'articulent avec les côtes.",
+    "detail": "Leurs processus épineux, longs et inclinés vers le bas, se recouvrent comme des tuiles. Le canal vertébral protège la moelle spinale.",
+    "anecdote": "La courbure thoracique, convexe vers l'arrière, s'appelle la cyphose."
+  },
+  "vertebre_lombaire": {
+    "titre": "Vertèbres lombaires",
+    "latin": "Vertebrae lumbales (L1 à L5)",
+    "nombre": "5 vertèbres",
+    "role": "Supportent le poids du haut du corps ; ce sont les vertèbres les plus massives.",
+    "detail": "Leur corps est large et épais. La courbure lombaire, concave vers l'arrière, s'appelle la lordose.",
+    "anecdote": "La région lombaire est la plus touchée par les douleurs de dos et les hernies discales."
+  },
+  "disques": {
+    "titre": "Disques intervertébraux",
+    "latin": "Disci intervertebrales",
+    "nombre": "23 disques (de C2-C3 à L5-S1)",
+    "role": "Amortissent les chocs et permettent les mouvements de la colonne.",
+    "detail": "Chaque disque est formé d'un anneau fibreux entourant un noyau pulpeux gélatineux.",
+    "anecdote": "Les disques se tassent un peu dans la journée : on est légèrement plus grand le matin que le soir."
+  },
+  "sacrum": {
+    "titre": "Sacrum",
+    "latin": "Os sacrum",
+    "nombre": "5 vertèbres sacrées soudées",
+    "role": "Transmet le poids de la colonne au bassin.",
+    "detail": "Il s'articule de chaque côté avec les os coxaux (articulations sacro-iliaques) et en bas avec le coccyx.",
+    "anecdote": "Les vertèbres sacrées se soudent progressivement entre l'adolescence et le début de l'âge adulte."
+  },
+  "coccyx": {
+    "titre": "Coccyx",
+    "latin": "Os coccygis",
+    "nombre": "3 à 5 petites vertèbres soudées",
+    "role": "Point d'attache de muscles et ligaments du plancher pelvien.",
+    "detail": "Il prolonge le sacrum vers le bas et l'avant.",
+    "anecdote": "C'est le vestige de la queue de nos ancêtres."
+  },
+  "cote": {
+    "titre": "Côtes",
+    "latin": "Costae",
+    "nombre": "12 paires",
+    "role": "Protègent le cœur et les poumons et participent à la respiration.",
+    "detail": "Côtes 1 à 7 : vraies côtes (reliées au sternum par leur propre cartilage). Côtes 8 à 10 : fausses côtes (rattachées au cartilage de la côte du dessus). Côtes 11 et 12 : côtes flottantes (libres en avant).",
+    "anecdote": "À l'inspiration, les côtes s'élèvent comme une anse de seau, ce qui augmente le volume du thorax."
+  },
+  "cartilages_costaux": {
+    "titre": "Cartilages costaux",
+    "latin": "Cartilagines costales",
+    "nombre": "10 paires",
+    "role": "Relient les côtes au sternum et donnent de l'élasticité à la cage thoracique.",
+    "detail": "Ils sont faits de cartilage hyalin, souple, qui permet au thorax de se déformer pendant la respiration.",
+    "anecdote": "Avec l'âge, ils se calcifient en partie et le thorax devient plus rigide."
+  },
+  "sternum": {
+    "titre": "Sternum",
+    "latin": "Sternum",
+    "nombre": "1 os (manubrium, corps, processus xiphoïde)",
+    "role": "Ferme la cage thoracique en avant et protège le cœur.",
+    "detail": "Il s'articule avec les clavicules et les cartilages des 7 premières côtes.",
+    "anecdote": "Lors d'un massage cardiaque, on appuie sur la moitié inférieure du sternum."
+  },
+  "clavicule": {
+    "titre": "Clavicule",
+    "latin": "Clavicula",
+    "nombre": "2 (une de chaque côté)",
+    "role": "Seul os qui relie le membre supérieur au tronc ; elle maintient l'épaule écartée du thorax.",
+    "detail": "Elle s'articule en dedans avec le sternum et en dehors avec l'acromion de la scapula. Elle a une forme de S allongé.",
+    "anecdote": "C'est le premier os à commencer à s'ossifier chez l'embryon, et l'un des plus souvent fracturés."
+  },
+  "scapula": {
+    "titre": "Scapula (omoplate)",
+    "latin": "Scapula",
+    "nombre": "2",
+    "role": "Base mobile de l'épaule : elle reçoit la tête de l'humérus et sert d'attache à de nombreux muscles.",
+    "detail": "Os plat triangulaire posé sur l'arrière des côtes. La cavité glénoïdale reçoit l'humérus ; l'épine se termine par l'acromion.",
+    "anecdote": "La scapula n'est reliée au squelette que par la clavicule : elle « flotte » sur le thorax, tenue par des muscles."
+  },
+  "humerus": {
+    "titre": "Humérus",
+    "latin": "Humerus",
+    "nombre": "2",
+    "role": "Os du bras, entre l'épaule et le coude.",
+    "detail": "Sa tête forme avec la scapula l'articulation de l'épaule, la plus mobile du corps. En bas, il s'articule avec le radius et l'ulna.",
+    "anecdote": "Le nerf ulnaire passe derrière l'épicondyle médial : c'est lui qui donne la décharge électrique quand on se cogne le coude."
+  },
+  "ulna": {
+    "titre": "Ulna (cubitus)",
+    "latin": "Ulna",
+    "nombre": "2",
+    "role": "Os de l'avant-bras, du côté du petit doigt ; il forme la charnière du coude.",
+    "detail": "Son olécrâne forme la pointe du coude et s'emboîte dans l'humérus.",
+    "anecdote": "Pendant la pronation, c'est le radius qui tourne autour de l'ulna, qui reste presque fixe."
+  },
+  "radius": {
+    "titre": "Radius",
+    "latin": "Radius",
+    "nombre": "2",
+    "role": "Os de l'avant-bras, du côté du pouce ; il permet de tourner la main (pronation / supination).",
+    "detail": "Sa tête pivote contre l'ulna au coude ; son extrémité inférieure, large, porte la main.",
+    "anecdote": "La fracture de l'extrémité inférieure du radius, après une chute sur la main, est l'une des plus fréquentes."
+  },
+  "carpe": {
+    "titre": "Os du carpe",
+    "latin": "Ossa carpi",
+    "nombre": "8 os par poignet",
+    "role": "Forment le poignet, entre l'avant-bras et la main.",
+    "detail": "Rangée proximale : scaphoïde, lunatum, triquetrum, pisiforme. Rangée distale : trapèze, trapézoïde, capitatum, hamatum.",
+    "anecdote": "Le scaphoïde est l'os du carpe le plus souvent fracturé, souvent lors d'une chute en avant."
+  },
+  "metacarpiens": {
+    "titre": "Métacarpiens",
+    "latin": "Ossa metacarpi",
+    "nombre": "5 par main (I = pouce … V = auriculaire)",
+    "role": "Forment le squelette de la paume.",
+    "detail": "Leurs têtes forment les « jointures » visibles quand on serre le poing.",
+    "anecdote": "Le métacarpien du pouce est très mobile : c'est ce qui permet d'opposer le pouce aux autres doigts."
+  },
+  "phalanges_main": {
+    "titre": "Phalanges de la main",
+    "latin": "Phalanges digitorum manus",
+    "nombre": "14 par main (2 pour le pouce, 3 pour les autres doigts)",
+    "role": "Os des doigts, pour saisir et manipuler.",
+    "detail": "Chaque doigt long a une phalange proximale, moyenne et distale ; le pouce n'a pas de phalange moyenne.",
+    "anecdote": "Les deux mains comptent à elles seules 54 os, plus du quart du squelette."
+  },
+  "os_coxal": {
+    "titre": "Os coxal (os de la hanche)",
+    "latin": "Os coxae",
+    "nombre": "2",
+    "role": "Forme le bassin avec le sacrum ; porte le tronc et reçoit la tête du fémur.",
+    "detail": "Il résulte de la soudure de trois os : ilium (aile), ischium (en bas, en arrière) et pubis (en avant). L'acétabulum (cotyle) est la cavité de la hanche.",
+    "anecdote": "Le bassin féminin est en général plus large et plus évasé, ce qui facilite l'accouchement."
+  },
+  "femur": {
+    "titre": "Fémur",
+    "latin": "Femur",
+    "nombre": "2",
+    "role": "Os de la cuisse : il transmet le poids du corps de la hanche au genou.",
+    "detail": "Sa tête s'emboîte dans l'acétabulum ; le col la relie à la diaphyse. En bas, deux condyles s'articulent avec le tibia et la patella.",
+    "anecdote": "C'est l'os le plus long et le plus solide du corps (environ un quart de la taille)."
+  },
+  "patella": {
+    "titre": "Patella (rotule)",
+    "latin": "Patella",
+    "nombre": "2",
+    "role": "Protège l'avant du genou et augmente l'efficacité du muscle quadriceps.",
+    "detail": "Elle est incluse dans le tendon du quadriceps et glisse sur l'extrémité inférieure du fémur.",
+    "anecdote": "C'est le plus grand os sésamoïde du corps (un os qui se forme dans un tendon)."
+  },
+  "tibia": {
+    "titre": "Tibia",
+    "latin": "Tibia",
+    "nombre": "2",
+    "role": "Os porteur de la jambe, entre le genou et la cheville.",
+    "detail": "Son plateau reçoit les condyles du fémur ; en bas, la malléole médiale forme la bosse interne de la cheville.",
+    "anecdote": "Sa face antérieure est juste sous la peau, d'où la douleur vive quand on se cogne le tibia."
+  },
+  "fibula": {
+    "titre": "Fibula (péroné)",
+    "latin": "Fibula",
+    "nombre": "2",
+    "role": "Os fin, à l'extérieur de la jambe : il stabilise la cheville et sert d'attache aux muscles.",
+    "detail": "Il ne porte qu'une faible part du poids. Sa malléole latérale forme la bosse externe de la cheville.",
+    "anecdote": "Comme il porte peu de charge, un segment de fibula peut être prélevé pour reconstruire d'autres os (greffe)."
+  },
+  "tarse": {
+    "titre": "Os du tarse",
+    "latin": "Ossa tarsi",
+    "nombre": "7 os par pied",
+    "role": "Forment l'arrière du pied et la cheville ; ils reçoivent et répartissent le poids du corps.",
+    "detail": "Talus, calcanéus (talon), naviculaire, cuboïde et trois cunéiformes.",
+    "anecdote": "Le calcanéus est le plus gros os du pied ; le talus transmet tout le poids du corps sans qu'aucun muscle ne s'y attache."
+  },
+  "metatarsiens": {
+    "titre": "Métatarsiens",
+    "latin": "Ossa metatarsi",
+    "nombre": "5 par pied",
+    "role": "Forment l'avant-pied et les arches du pied.",
+    "detail": "Numérotés de I (gros orteil) à V ; leurs têtes reposent au sol pendant la marche.",
+    "anecdote": "Ils peuvent se fissurer par fatigue chez les coureurs ou les marcheurs (fracture de fatigue)."
+  },
+  "phalanges_pied": {
+    "titre": "Phalanges du pied",
+    "latin": "Phalanges digitorum pedis",
+    "nombre": "14 par pied (2 pour le gros orteil, 3 pour les autres)",
+    "role": "Os des orteils, utiles à l'équilibre et à la propulsion pendant la marche.",
+    "detail": "Le gros orteil (hallux) supporte une grande part de la poussée au moment où le pied quitte le sol.",
+    "anecdote": "Les deux pieds comptent 52 os au total."
+  }
+}
