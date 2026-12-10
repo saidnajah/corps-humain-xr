@@ -30,6 +30,7 @@ const etat = {
   rotationAuto: false,
   battements: true,       // animation du cœur
   respiration: true,      // poumons, diaphragme, peau du tronc
+  labo: true,             // décor : laboratoire d'anatomie
   contraction: null,      // maillages du muscle en cours de contraction
   xr: null,               // null | 'vr' | 'ar'
   arPose: false,
@@ -80,6 +81,19 @@ grille.position.y = 0.001;
 sol.add(grille);
 scene.add(sol);
 
+// décor : laboratoire d'anatomie (modeles/labo.glb), affiché sur PC et en VR, masqué en AR
+const labo = new THREE.Group();
+labo.name = 'Labo';
+scene.add(labo);
+function majDecor() {
+  const ar = etat.xr === 'ar';
+  labo.visible = etat.labo && !ar;
+  sol.visible = !etat.labo && !ar;
+  scene.background = ar ? null : (etat.labo ? FOND_LABO : FOND);
+  controls.maxDistance = etat.labo ? 4.2 : 8;   // rester dans la salle
+}
+const FOND_LABO = new THREE.Color(0xdfe5e4);
+
 // le corps : contient une sous-scène par couche
 const corps = new THREE.Group();
 corps.name = 'Corps';
@@ -108,6 +122,8 @@ async function demarrer() {
   construireRegions();
   await Promise.all(etat.couches.filter((c) => c.def.disponible).map(chargerCouche));
   preparerRespiration();
+  loader.loadAsync('modeles/labo.glb').then((g) => { labo.add(g.scene); majDecor(); })
+    .catch((e) => console.warn('décor non chargé', e));
   $('chargement').hidden = true;
   construireListe();
   appliquerVisibilite();
@@ -340,6 +356,11 @@ $('btnRotation').addEventListener('click', () => {
 $('btnBattements').addEventListener('click', () => {
   etat.battements = !etat.battements;
   $('btnBattements').classList.toggle('on', etat.battements);
+});
+$('btnLabo').addEventListener('click', () => {
+  etat.labo = !etat.labo;
+  $('btnLabo').classList.toggle('on', etat.labo);
+  majDecor();
 });
 $('btnRespiration').addEventListener('click', () => {
   etat.respiration = !etat.respiration;
@@ -618,9 +639,8 @@ renderer.xr.addEventListener('sessionstart', () => {
   $('panneau').classList.add('replie');
   $('replier').textContent = '+';
   $('bulle').hidden = true;
+  majDecor();
   if (ar) {
-    scene.background = null;
-    sol.visible = false;
     corps.visible = false;
     etat.arPose = false;
     $('arAide').hidden = !domOverlay;
@@ -629,6 +649,7 @@ renderer.xr.addEventListener('sessionstart', () => {
     corps.rotation.set(0, 0, 0);
     corps.scale.setScalar(1);
     sol.position.copy(corps.position);
+    labo.position.set(corps.position.x, 0, corps.position.z);
     placerPanneau3D();
   }
   panneau3D.visible = !domOverlay;
@@ -639,9 +660,9 @@ renderer.xr.addEventListener('sessionstart', () => {
 
 renderer.xr.addEventListener('sessionend', () => {
   etat.xr = null;
-  scene.background = FOND;
-  sol.visible = true;
+  majDecor();
   sol.position.set(0, 0, 0);
+  labo.position.set(0, 0, 0);
   corps.visible = true;
   corps.position.set(0, 0, 0);
   corps.rotation.set(0, 0, 0);

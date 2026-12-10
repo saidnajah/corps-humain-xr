@@ -44,6 +44,10 @@ Le corps est construit **couche par couche** dans Blender, par script :
   (nom, nom latin, nombre, rôle, description, anecdote). **Isoler** n'affiche que cet os.
 - **Recherche** par nom (« fémur », « atlas », « aorte », « saphène »…).
 - **Vue éclatée** progressive, **rotation automatique**, survol à la souris avec le nom de l'os.
+- **Décor : laboratoire d'anatomie** (bouton « Laboratoire » dans la section Vue) : sol carrelé,
+  affiches anatomiques (rendus des couches), tableau blanc, horloge, armoires vitrées avec flacons,
+  paillasse avec évier, microscope et verrerie, table d'examen, chariot de soins, lave-mains. Affiché sur
+  PC et en VR (le corps est au centre de la salle), masqué en AR pour laisser voir la caméra.
 - **Animations** :
   - **battements du cœur** (environ 72 par minute) ;
   - **respiration** (15 cycles par minute) : les poumons se dilatent vers le bas pendant que le diaphragme
@@ -110,11 +114,19 @@ Tout le modèle est **généré par script** : rien n'est sculpté à la main, i
 | `modeles/muscles.glb` | muscles (≈ 0,5 Mo, ≈ 138 000 triangles) |
 | `modeles/organes.glb` | organes (≈ 0,2 Mo, ≈ 49 000 triangles) |
 | `modeles/nerveux.glb` | système nerveux (≈ 0,4 Mo, ≈ 121 000 triangles) |
+| `blender/construire_labo.py` | décor du laboratoire (formes simples regroupées par matériau) |
+| `modeles/labo.glb` | laboratoire (≈ 0,15 Mo, ≈ 12 700 triangles) |
 | `modeles/ar/*.usdz` | une couche par fichier pour AR Quick Look (iPhone, iPad), allégée (0,7 à 2,4 Mo) |
 | `modeles/source/corps_humain.blend` | scène Blender complète (Blender 5.3), à ouvrir et retoucher |
 | `rendus/*.png` | aperçus |
 
 Sans argument, le script construit tous les systèmes disponibles (`--systemes squelette,sanguin,nerveux,organes,muscles,peau`) ; la construction complète prend environ 6 minutes. La peau est calculée à partir des autres couches : construisez-la avec elles.
+
+Décor du laboratoire (indépendant du corps ; ses affiches reprennent les rendus des couches) :
+
+```
+blender -b --factory-startup -P blender/construire_labo.py
+```
 
 Fichiers USDZ pour l'iPhone, à refaire après chaque construction :
 
@@ -183,6 +195,7 @@ rendus/               aperçus
 | AR / VR sur Meta Quest 3 (manettes, panneau 3D, joysticks) | ⏳ à tester |
 | AR sur iPhone / iPad (AR Quick Look) | ⏳ à tester (fichiers USDZ vérifiés : axe Y, mètres, noms ASCII) |
 | Menu AR sur PC (QR code) | ✅ testé (Chrome PC) |
+| Décor laboratoire : affichage, bouton marche / arrêt | ✅ testé (Chrome PC) |
 
 ## Avertissement
 
