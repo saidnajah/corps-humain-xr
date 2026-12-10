@@ -251,10 +251,13 @@ def finaliser(forme, nom, coll, parent=None, mat=None, voxel=0.003, lissage=6,
     ob = bpy.data.objects.new(nom, me)
     coll.objects.link(ob)
 
-    rm = ob.modifiers.new("Remesh", "REMESH")
-    rm.mode = "VOXEL"
-    rm.voxel_size = voxel
-    rm.adaptivity = 0.0
+    if voxel is None:   # formes déjà propres (vaisseaux) : pas de remaillage
+        coupeurs, lissage, ratio = (), 0, 1.0 / ALLEGEMENT
+    else:
+        rm = ob.modifiers.new("Remesh", "REMESH")
+        rm.mode = "VOXEL"
+        rm.voxel_size = voxel
+        rm.adaptivity = 0.0
     for c in coupeurs:
         b = ob.modifiers.new("Creux", "BOOLEAN")
         b.operation = "DIFFERENCE"

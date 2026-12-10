@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Corps humain XR · Anatomie couche par couche</title>
-<meta name="description" content="Le corps humain en réalité augmentée et virtuelle (WebXR) : squelette, puis systèmes sanguin, nerveux, organes, muscles et peau.">
+<meta name="description" content="Le corps humain en réalité augmentée et virtuelle (WebXR) : squelette, système sanguin, puis systèmes nerveux, organes, muscles et peau.">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
@@ -31,10 +31,11 @@
       <div class="boutons">
         <button id="btnRotation" class="b">Rotation auto</button>
         <button id="btnRecentrer" class="b">Recentrer</button>
+        <button id="btnBattements" class="b on">Battements du cœur</button>
       </div>
 
-      <h2>Rechercher un os</h2>
-      <input id="recherche" type="search" placeholder="fémur, côte, atlas…" autocomplete="off">
+      <h2>Rechercher</h2>
+      <input id="recherche" type="search" placeholder="fémur, aorte, saphène…" autocomplete="off">
       <ul id="liste"></ul>
     </div>
   </section>
@@ -59,7 +60,7 @@
   <div id="bulle" hidden></div>
 
   <section id="arAide" class="carte" hidden>
-    <p id="arTexte">Bougez lentement le téléphone vers le sol, puis touchez l'écran pour poser le squelette.</p>
+    <p id="arTexte">Bougez lentement le téléphone vers le sol, puis touchez l'écran pour poser le corps.</p>
     <div class="boutons">
       <button id="btnEchelle" class="b">Taille réelle</button>
       <button id="btnReplacer" class="b">Replacer</button>

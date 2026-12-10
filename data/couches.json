@@ -11,11 +11,25 @@
   {
     "id": "sanguin",
     "nom": "Système sanguin",
-    "description": "Cœur, artères et veines.",
+    "description": "Cœur, grandes artères (rouge) et grandes veines (bleu).",
     "fichier": "modeles/sanguin.glb",
     "fiches": "data/sanguin.json",
     "couleur": "#d64545",
-    "disponible": false
+    "disponible": true,
+    "types": [
+      {
+        "id": "coeur",
+        "nom": "Cœur"
+      },
+      {
+        "id": "artere",
+        "nom": "Artères"
+      },
+      {
+        "id": "veine",
+        "nom": "Veines"
+      }
+    ]
   },
   {
     "id": "nerveux",

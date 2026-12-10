@@ -1,0 +1,250 @@
+{
+  "coeur": {
+    "titre": "Cœur",
+    "latin": "Cor",
+    "nombre": "1 organe, 4 cavités (2 atriums, 2 ventricules)",
+    "role": "Pompe musculaire qui propulse le sang dans les deux circulations : pulmonaire (cœur droit) et systémique (cœur gauche).",
+    "detail": "Le sang pauvre en oxygène arrive dans l'atrium droit, passe dans le ventricule droit puis part vers les poumons. Revenu oxygéné dans l'atrium gauche, il passe dans le ventricule gauche qui l'envoie dans l'aorte. Quatre valves empêchent le reflux. Le muscle cardiaque est nourri par les artères coronaires.",
+    "anecdote": "Au repos, le cœur bat environ 60 à 80 fois par minute et pompe environ 5 litres de sang par minute."
+  },
+  "aorte": {
+    "titre": "Aorte",
+    "latin": "Aorta",
+    "nombre": "1 artère",
+    "role": "Plus grande artère du corps : elle distribue le sang oxygéné sortant du ventricule gauche.",
+    "detail": "Aorte ascendante, crosse (d'où partent les artères de la tête et des membres supérieurs), aorte thoracique descendante, puis aorte abdominale qui se divise en deux artères iliaques communes au niveau de la 4e vertèbre lombaire.",
+    "anecdote": "Son diamètre atteint environ 2,5 à 3 cm à sa sortie du cœur."
+  },
+  "tronc_brachiocephalique": {
+    "titre": "Tronc artériel brachiocéphalique",
+    "latin": "Truncus brachiocephalicus",
+    "nombre": "1 (côté droit seulement)",
+    "role": "Première branche de la crosse de l'aorte ; il irrigue le côté droit de la tête, du cou et le membre supérieur droit.",
+    "detail": "Il se divise derrière l'articulation sterno-claviculaire droite en artère carotide commune droite et artère subclavière droite.",
+    "anecdote": "À gauche, la carotide commune et la subclavière naissent directement de la crosse : il n'y a pas de tronc brachiocéphalique gauche."
+  },
+  "carotide_commune": {
+    "titre": "Artère carotide commune",
+    "latin": "Arteria carotis communis",
+    "nombre": "2",
+    "role": "Conduit le sang vers la tête et le cou.",
+    "detail": "Au niveau du bord supérieur du cartilage thyroïde, elle se divise en carotide interne (vers l'encéphale et l'œil) et carotide externe (vers la face, le cuir chevelu, la langue).",
+    "anecdote": "C'est sous l'angle de la mâchoire qu'on prend le pouls carotidien."
+  },
+  "subclaviere": {
+    "titre": "Artères subclavière et axillaire",
+    "latin": "Arteria subclavia, arteria axillaris",
+    "nombre": "2",
+    "role": "Irriguent le membre supérieur, une partie du cou et de la paroi thoracique.",
+    "detail": "L'artère subclavière passe au-dessus de la première côte, sous la clavicule, puis prend le nom d'artère axillaire dans le creux de l'aisselle.",
+    "anecdote": "L'artère vertébrale, qui monte vers l'encéphale dans les vertèbres cervicales, naît de l'artère subclavière."
+  },
+  "brachiale": {
+    "titre": "Artère brachiale",
+    "latin": "Arteria brachialis",
+    "nombre": "2",
+    "role": "Artère principale du bras.",
+    "detail": "Elle longe la face interne de l'humérus et se divise au pli du coude en artères radiale et ulnaire.",
+    "anecdote": "C'est sur elle qu'on pose le stéthoscope pour mesurer la tension artérielle avec un brassard."
+  },
+  "radiale": {
+    "titre": "Artère radiale",
+    "latin": "Arteria radialis",
+    "nombre": "2",
+    "role": "Irrigue l'avant-bras et la main, côté pouce.",
+    "detail": "Elle descend le long du radius et participe aux arcades palmaires de la main.",
+    "anecdote": "On prend habituellement le pouls sur l'artère radiale, au poignet, côté pouce."
+  },
+  "ulnaire": {
+    "titre": "Artère ulnaire",
+    "latin": "Arteria ulnaris",
+    "nombre": "2",
+    "role": "Irrigue l'avant-bras et la main, côté petit doigt.",
+    "detail": "Elle descend le long de l'ulna et forme l'essentiel de l'arcade palmaire superficielle.",
+    "anecdote": "Le test d'Allen vérifie que l'artère ulnaire suffit à irriguer la main avant de piquer l'artère radiale."
+  },
+  "arcade_palmaire": {
+    "titre": "Arcade palmaire",
+    "latin": "Arcus palmaris",
+    "nombre": "2 arcades par main (superficielle et profonde) — l'arcade superficielle est représentée",
+    "role": "Relie les artères radiale et ulnaire et distribue le sang aux doigts.",
+    "detail": "Grâce à cette anastomose, la main reste irriguée même si l'une des deux artères est obstruée.",
+    "anecdote": "Les artères digitales qui en partent longent les côtés de chaque doigt."
+  },
+  "branches_visceres": {
+    "titre": "Tronc cœliaque et artère mésentérique supérieure",
+    "latin": "Truncus coeliacus, arteria mesenterica superior",
+    "nombre": "2 branches impaires de l'aorte abdominale (sur 3 avec la mésentérique inférieure)",
+    "role": "Irriguent le tube digestif et ses glandes.",
+    "detail": "Le tronc cœliaque donne les artères gastrique gauche, splénique (rate) et hépatique (foie). La mésentérique supérieure irrigue l'intestin grêle et la moitié droite du côlon.",
+    "anecdote": "Après un repas, le débit sanguin vers l'intestin augmente nettement pour la digestion."
+  },
+  "arteres_renales": {
+    "titre": "Artères rénales",
+    "latin": "Arteriae renales",
+    "nombre": "2 (souvent davantage : artères accessoires fréquentes)",
+    "role": "Amènent le sang aux reins pour qu'il soit filtré.",
+    "detail": "Elles naissent de l'aorte abdominale au niveau de la 1re vertèbre lombaire. La droite passe derrière la veine cave inférieure.",
+    "anecdote": "Les reins reçoivent environ 20 % du débit cardiaque au repos."
+  },
+  "iliaque_commune": {
+    "titre": "Artères iliaques (commune, interne, externe)",
+    "latin": "Arteria iliaca communis, interna, externa",
+    "nombre": "2 de chaque",
+    "role": "Irriguent le bassin et les membres inférieurs.",
+    "detail": "L'iliaque commune se divise devant l'articulation sacro-iliaque : l'iliaque interne irrigue les organes du bassin, l'iliaque externe passe sous le ligament inguinal et devient l'artère fémorale.",
+    "anecdote": "La bifurcation de l'aorte se projette à peu près au niveau du nombril."
+  },
+  "femorale": {
+    "titre": "Artère fémorale",
+    "latin": "Arteria femoralis",
+    "nombre": "2",
+    "role": "Artère principale de la cuisse.",
+    "detail": "Elle descend sur la face antérieure puis interne de la cuisse et passe en arrière du genou, où elle devient l'artère poplitée.",
+    "anecdote": "Au pli de l'aine, elle est superficielle : c'est une voie d'accès fréquente pour les cathétérismes du cœur."
+  },
+  "poplitee": {
+    "titre": "Artère poplitée",
+    "latin": "Arteria poplitea",
+    "nombre": "2",
+    "role": "Irrigue le genou et se divise pour la jambe et le pied.",
+    "detail": "Elle traverse le creux poplité, derrière le genou, puis se divise en artères tibiales antérieure et postérieure.",
+    "anecdote": "C'est l'artère la plus profonde du creux poplité : son pouls est souvent difficile à sentir."
+  },
+  "tibiale_anterieure": {
+    "titre": "Artère tibiale antérieure",
+    "latin": "Arteria tibialis anterior",
+    "nombre": "2",
+    "role": "Irrigue les muscles de la loge antérieure de la jambe et le dos du pied.",
+    "detail": "Elle traverse la membrane entre tibia et fibula, descend devant celle-ci et devient l'artère dorsale du pied.",
+    "anecdote": "Le pouls pédieux, sur le dos du pied, est pris sur son prolongement."
+  },
+  "tibiale_posterieure": {
+    "titre": "Artère tibiale postérieure",
+    "latin": "Arteria tibialis posterior",
+    "nombre": "2",
+    "role": "Irrigue la loge postérieure de la jambe et la plante du pied.",
+    "detail": "Elle descend derrière le tibia, passe derrière la malléole médiale et se divise en artères plantaires.",
+    "anecdote": "Son pouls se prend juste derrière la cheville, côté interne."
+  },
+  "tronc_pulmonaire": {
+    "titre": "Tronc pulmonaire et artères pulmonaires",
+    "latin": "Truncus pulmonalis, arteriae pulmonales",
+    "nombre": "1 tronc, 2 artères",
+    "role": "Conduisent le sang pauvre en oxygène du ventricule droit vers les poumons.",
+    "detail": "Le tronc pulmonaire se divise sous la crosse de l'aorte en artères pulmonaires droite et gauche.",
+    "anecdote": "Ce sont des artères qui transportent du sang pauvre en oxygène : c'est pourquoi les atlas les colorent en bleu."
+  },
+  "veines_pulmonaires": {
+    "titre": "Veines pulmonaires",
+    "latin": "Venae pulmonales",
+    "nombre": "4 (2 droites, 2 gauches)",
+    "role": "Ramènent le sang oxygéné des poumons à l'atrium gauche.",
+    "detail": "Elles se jettent dans la face postérieure de l'atrium gauche.",
+    "anecdote": "Ce sont les seules veines qui transportent du sang riche en oxygène : les atlas les colorent en rouge."
+  },
+  "veine_cave_superieure": {
+    "titre": "Veine cave supérieure",
+    "latin": "Vena cava superior",
+    "nombre": "1",
+    "role": "Ramène au cœur le sang de la tête, du cou, des membres supérieurs et du thorax.",
+    "detail": "Formée par la réunion des deux troncs veineux brachiocéphaliques, elle descend à droite de l'aorte ascendante et s'ouvre dans l'atrium droit.",
+    "anecdote": "Elle mesure environ 7 cm de long et n'a pas de valvule."
+  },
+  "veines_brachiocephaliques": {
+    "titre": "Troncs veineux brachiocéphaliques",
+    "latin": "Venae brachiocephalicae",
+    "nombre": "2",
+    "role": "Collectent le sang de la tête (veines jugulaires) et des membres supérieurs (veines subclavières).",
+    "detail": "Chacun naît derrière l'articulation sterno-claviculaire. Le gauche, plus long, croise en avant les branches de la crosse de l'aorte.",
+    "anecdote": "C'est près de leur origine qu'on place souvent les cathéters veineux centraux."
+  },
+  "jugulaire_interne": {
+    "titre": "Veine jugulaire interne",
+    "latin": "Vena jugularis interna",
+    "nombre": "2",
+    "role": "Draine le sang de l'encéphale, de la face et du cou.",
+    "detail": "Elle sort du crâne par le foramen jugulaire, descend dans le cou à côté de l'artère carotide et rejoint la veine subclavière.",
+    "anecdote": "Carotide, jugulaire interne et nerf vague cheminent ensemble dans la même gaine du cou."
+  },
+  "veine_subclaviere": {
+    "titre": "Veines subclavière et axillaire",
+    "latin": "Vena subclavia, vena axillaris",
+    "nombre": "2",
+    "role": "Ramènent le sang du membre supérieur.",
+    "detail": "La veine axillaire, formée dans l'aisselle, devient subclavière au bord de la première côte, passe sous la clavicule et rejoint la jugulaire interne.",
+    "anecdote": "La lymphe du corps rejoint le sang à la jonction de la jugulaire interne et de la subclavière."
+  },
+  "veine_cephalique": {
+    "titre": "Veine céphalique",
+    "latin": "Vena cephalica",
+    "nombre": "2",
+    "role": "Veine superficielle du côté externe (côté pouce) du membre supérieur.",
+    "detail": "Elle monte sous la peau le long de l'avant-bras et du bras, puis s'enfonce entre les muscles deltoïde et grand pectoral pour rejoindre la veine axillaire.",
+    "anecdote": "Elle est souvent visible sous la peau du bras et utilisée pour les perfusions."
+  },
+  "veine_basilique": {
+    "titre": "Veine basilique",
+    "latin": "Vena basilica",
+    "nombre": "2",
+    "role": "Veine superficielle du côté interne (côté petit doigt) du membre supérieur.",
+    "detail": "Elle monte sous la peau puis devient profonde au milieu du bras et forme la veine axillaire.",
+    "anecdote": "Sa position profonde au bras la protège : elle est utilisée pour certaines fistules de dialyse."
+  },
+  "veine_mediane_coude": {
+    "titre": "Veine médiane du coude",
+    "latin": "Vena mediana cubiti",
+    "nombre": "2 (disposition très variable)",
+    "role": "Relie les veines céphalique et basilique au pli du coude.",
+    "detail": "Superficielle et bien fixée, elle croise en avant l'artère brachiale dont elle est séparée par une lame fibreuse.",
+    "anecdote": "C'est la veine la plus utilisée pour les prises de sang."
+  },
+  "veine_cave_inferieure": {
+    "titre": "Veine cave inférieure",
+    "latin": "Vena cava inferior",
+    "nombre": "1",
+    "role": "Plus grosse veine du corps : elle ramène au cœur le sang de tout ce qui est sous le diaphragme.",
+    "detail": "Formée par la réunion des deux veines iliaques communes devant la 5e vertèbre lombaire, elle monte à droite de l'aorte, reçoit les veines rénales et hépatiques, traverse le diaphragme et s'ouvre dans l'atrium droit.",
+    "anecdote": "Chez la femme enceinte couchée sur le dos, l'utérus peut la comprimer : c'est pourquoi on conseille de se coucher sur le côté gauche."
+  },
+  "veines_renales": {
+    "titre": "Veines rénales",
+    "latin": "Venae renales",
+    "nombre": "2",
+    "role": "Ramènent le sang filtré des reins vers la veine cave inférieure.",
+    "detail": "La gauche, plus longue, passe en avant de l'aorte, juste sous l'artère mésentérique supérieure.",
+    "anecdote": "La veine rénale gauche reçoit aussi la veine de la glande surrénale et de la gonade gauches."
+  },
+  "veine_iliaque": {
+    "titre": "Veines iliaques (commune et externe)",
+    "latin": "Vena iliaca communis, vena iliaca externa",
+    "nombre": "2 de chaque",
+    "role": "Ramènent le sang des membres inférieurs et du bassin.",
+    "detail": "La veine iliaque externe prolonge la veine fémorale ; elle reçoit la veine iliaque interne et forme la veine iliaque commune. La gauche passe derrière l'artère iliaque commune droite.",
+    "anecdote": "Cette compression de la veine iliaque gauche par l'artère droite explique que certaines thromboses soient plus fréquentes à gauche."
+  },
+  "veine_femorale": {
+    "titre": "Veine fémorale",
+    "latin": "Vena femoralis",
+    "nombre": "2",
+    "role": "Veine profonde principale de la cuisse.",
+    "detail": "Elle accompagne l'artère fémorale, en dedans d'elle au pli de l'aine, et reçoit la grande veine saphène.",
+    "anecdote": "Ses valvules et la contraction des muscles de la cuisse aident le sang à remonter contre la pesanteur."
+  },
+  "veine_poplitee": {
+    "titre": "Veines poplitée et tibiale postérieure",
+    "latin": "Vena poplitea, venae tibiales posteriores",
+    "nombre": "2 de chaque côté (les tibiales sont souvent doubles)",
+    "role": "Veines profondes de la jambe et du genou.",
+    "detail": "Les veines tibiales accompagnent les artères du même nom et forment la veine poplitée derrière le genou, qui devient la veine fémorale.",
+    "anecdote": "La contraction du mollet chasse le sang vers le haut : on parle de « pompe du mollet »."
+  },
+  "grande_saphene": {
+    "titre": "Grande veine saphène",
+    "latin": "Vena saphena magna",
+    "nombre": "2",
+    "role": "Veine superficielle du côté interne du membre inférieur.",
+    "detail": "Elle naît sur le dos du pied, passe devant la malléole médiale, monte sur la face interne de la jambe et de la cuisse, et se jette dans la veine fémorale à l'aine.",
+    "anecdote": "C'est la plus longue veine du corps ; elle sert souvent de greffon pour les pontages coronariens."
+  }
+}

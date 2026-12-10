@@ -12,9 +12,10 @@ const $ = (id) => document.getElementById(id);
 
 const REGIONS = [
   ['tout', 'Tout'], ['tete', 'Tête'], ['colonne', 'Colonne'], ['thorax', 'Thorax'],
-  ['bassin', 'Bassin'], ['membre_sup', 'Membres sup.'], ['membre_inf', 'Membres inf.'],
+  ['abdomen', 'Abdomen'], ['bassin', 'Bassin'], ['membre_sup', 'Membres sup.'], ['membre_inf', 'Membres inf.'],
 ];
 const COULEUR_SELECTION = new THREE.Color(0x3d8bff);
+const NOMS_TYPES = { coeur: 'Cœur', artere: 'Artère', veine: 'Veine' };
 
 // ------------------------------------------------------------------ état
 const etat = {
@@ -25,6 +26,7 @@ const etat = {
   isole: false,
   eclate: 0, eclateCible: 0,
   rotationAuto: false,
+  battements: true,       // animation du cœur
   xr: null,               // null | 'vr' | 'ar'
   arPose: false,
   echelleAR: 0.3,
@@ -92,7 +94,8 @@ async function chargerJSON(url) {
 async function demarrer() {
   const defs = await chargerJSON('data/couches.json');
   for (const def of defs) {
-    const couche = { def, groupe: new THREE.Group(), meshes: [], visible: def.disponible, opacite: 1, fiches: {} };
+    const couche = { def, groupe: new THREE.Group(), meshes: [], visible: def.disponible, opacite: 1, fiches: {},
+      typesMasques: new Set() };
     couche.groupe.name = def.id;
     corps.add(couche.groupe);
     etat.couches.push(couche);
@@ -122,6 +125,7 @@ async function chargerCouche(couche) {
     o.userData.couche = couche;
     o.userData.emissiveBase = o.material.emissive ? o.material.emissive.clone() : null;
     o.userData.posOrigine = o.position.clone();
+    o.userData.echelleOrigine = o.scale.clone();
     // direction d'éclatement, calculée dans le repère du corps
     o.geometry.computeBoundingSphere();
     centre.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld);
@@ -157,12 +161,22 @@ function construireUICouches() {
         <label><input type="checkbox" ${c.visible ? 'checked' : ''} ${c.def.disponible ? '' : 'disabled'}> ${c.def.nom}</label>
         ${c.def.disponible ? '' : '<span class="badge">à venir</span>'}
       </div>
-      ${c.def.disponible ? '<input type="range" min="0" max="100" value="100" title="Opacité">' : ''}`;
+      ${c.def.disponible ? '<input type="range" min="0" max="100" value="100" title="Opacité">' : ''}
+      ${c.def.disponible && c.def.types ? `<div class="puces types">${c.def.types.map((t) =>
+        `<button class="on" data-type="${t.id}">${t.nom}</button>`).join('')}</div>` : ''}`;
     li.title = c.def.description || '';
     const cb = li.querySelector('input[type=checkbox]');
     cb.addEventListener('change', () => { c.visible = cb.checked; appliquerVisibilite(); });
     const rg = li.querySelector('input[type=range]');
     if (rg) rg.addEventListener('input', () => { c.opacite = rg.value / 100; appliquerVisibilite(); });
+    for (const b of li.querySelectorAll('.types button')) {
+      b.addEventListener('click', () => {
+        const t = b.dataset.type;
+        if (c.typesMasques.has(t)) c.typesMasques.delete(t); else c.typesMasques.add(t);
+        b.classList.toggle('on', !c.typesMasques.has(t));
+        appliquerVisibilite();
+      });
+    }
     ul.appendChild(li);
   }
 }
@@ -200,7 +214,7 @@ function appliquerVisibilite() {
   for (const c of etat.couches) {
     for (const m of c.meshes) {
       const info = m.userData.info;
-      let v = c.visible && c.opacite > 0.01;
+      let v = c.visible && c.opacite > 0.01 && !c.typesMasques.has(info.type);
       if (etat.region !== 'tout' && info.region !== etat.region) v = false;
       if (etat.isole && etat.selection && !memeOs(m, etat.selection)) v = false;
       m.visible = v;
@@ -218,7 +232,7 @@ const memeOs = (a, b) => a === b || (a.userData.info.nom && a.userData.info.nom 
 
 // ------------------------------------------------------------------ liste et recherche
 function normaliser(t) {
-  return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae');
 }
 
 function construireListe() {
@@ -276,7 +290,7 @@ function selectionner(m) {
   const info = m.userData.info;
   const couche = m.userData.couche;
   const f = couche.fiches[info.id] || {};
-  $('ficheCouche').textContent = couche.def.nom;
+  $('ficheCouche').textContent = couche.def.nom + (NOMS_TYPES[info.type] ? ` · ${NOMS_TYPES[info.type]}` : '');
   $('ficheTitre').textContent = info.nom;
   $('ficheLatin').textContent = f.latin || '';
   $('ficheNombre').textContent = f.nombre || '—';
@@ -314,6 +328,10 @@ $('btnRecentrer').addEventListener('click', () => animerVue(VUE_INITIALE.pos.clo
 $('btnRotation').addEventListener('click', () => {
   etat.rotationAuto = !etat.rotationAuto;
   $('btnRotation').classList.toggle('on', etat.rotationAuto);
+});
+$('btnBattements').addEventListener('click', () => {
+  etat.battements = !etat.battements;
+  $('btnBattements').classList.toggle('on', etat.battements);
 });
 $('eclate').addEventListener('input', (e) => { etat.eclateCible = e.target.value / 100; });
 $('replier').addEventListener('click', () => {
@@ -454,7 +472,7 @@ function poserAR() {
   corps.scale.setScalar(etat.echelleAR);
   corps.visible = true;
   etat.arPose = true;
-  $('arTexte').textContent = 'Touchez un os pour afficher sa fiche.';
+  $('arTexte').textContent = 'Touchez un os ou un vaisseau pour afficher sa fiche.';
   placerPanneau3D();
 }
 
@@ -466,7 +484,7 @@ $('btnEchelle').addEventListener('click', () => {
 $('btnReplacer').addEventListener('click', () => {
   etat.arPose = false;
   corps.visible = false;
-  $('arTexte').textContent = "Visez le sol, puis touchez l'écran pour poser le squelette.";
+  $('arTexte').textContent = "Visez le sol, puis touchez l'écran pour poser le corps.";
 });
 
 // panneau d'information 3D (casques sans interface HTML)
@@ -504,9 +522,9 @@ function majPanneau3D() {
   if (!m) {
     ctx.fillText('CORPS HUMAIN XR', 40, 70);
     ctx.fillStyle = '#e6edf3'; ctx.font = '36px system-ui, sans-serif';
-    let y = lignes(ctx, 'Visez un os avec la manette et appuyez sur la gâchette pour afficher sa fiche.', 40, 140, 940, 48);
+    let y = lignes(ctx, 'Visez un élément avec la manette et appuyez sur la gâchette pour afficher sa fiche.', 40, 140, 940, 48);
     ctx.fillStyle = '#8b949e'; ctx.font = '30px system-ui, sans-serif';
-    y = lignes(ctx, 'Joystick gauche/droite : tourner le corps · haut/bas : vue éclatée · Poignée : isoler l’os choisi.', 40, y + 30, 940, 42);
+    y = lignes(ctx, 'Joystick gauche/droite : tourner le corps · haut/bas : vue éclatée · Poignée : isoler l’élément choisi.', 40, y + 30, 940, 42);
   } else {
     const info = m.userData.info;
     const f = m.userData.couche.fiches[info.id] || {};
@@ -626,6 +644,13 @@ renderer.setAnimationLoop((t, frame) => {
     for (const m of etat.meshes) {
       m.position.copy(m.userData.posOrigine).addScaledVector(m.userData.dirEclate, etat.eclate);
     }
+  }
+
+  // battements du cœur (~72 / min) : contraction brève « boum-boum »
+  const ph = (t / 1000 * 1.2) % 1;
+  const pouls = etat.battements ? Math.exp(-(((ph - 0.08) / 0.05) ** 2)) + 0.6 * Math.exp(-(((ph - 0.3) / 0.05) ** 2)) : 0;
+  for (const m of etat.meshes) {
+    if (m.userData.info.anim === 'battement') m.scale.copy(m.userData.echelleOrigine).multiplyScalar(1 - 0.06 * pouls);
   }
 
   if (!etat.xr) {
