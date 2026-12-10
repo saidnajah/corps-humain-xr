@@ -64,8 +64,19 @@ Le corps est construit **couche par couche** dans Blender, par script :
   **AR Quick Look** d'Apple (fichiers USDZ), à taille réelle, posée sur le sol. Pas de fiches ni
   d'animations dans ce mode.
 - **Sur PC** : le bouton « AR » affiche un **QR code** pour ouvrir le site sur un téléphone.
-- **VR (casque)** : le squelette est posé devant vous ; gâchette = choisir un os, panneau d'information
-  3D, joystick gauche/droite = tourner le corps, haut/bas = vue éclatée, poignée = isoler.
+- **VR (casque)** : on se trouve dans le laboratoire, le corps devant soi.
+  - **Se déplacer** : joystick droit poussé vers l'avant = un arc vert vise le sol, relâcher = téléportation
+    (arc rouge : endroit interdit, dans un meuble ou dans le corps) ; joystick droit gauche/droite = pivoter
+    de 30°.
+  - **Menu porté par la main gauche** (bouton X pour le masquer), utilisé en visant avec la main droite :
+    couches (affichage, opacité par pas de 25 %), régions, animations (cœur, respiration, contraction du
+    muscle choisi), vue éclatée, isoler, décor du laboratoire, revenir devant le corps, désélectionner.
+  - **Saisir une pièce** : viser un os, un organe, un muscle… et serrer la poignée. La pièce vient dans la
+    main pour être tournée et examinée ; sa fiche s'affiche. En lâchant la poignée, elle revient à sa place.
+  - Gâchette = choisir une pièce (fiche dans le panneau 3D) ; joystick gauche = tourner le corps, vue éclatée.
+  - **Tester sans casque** : ouvrir la page avec `?emulateur` (par exemple
+    `http://localhost:8765/?emulateur`) installe un casque Meta Quest 3 simulé
+    ([IWER](https://github.com/meta-quest/immersive-web-emulation-runtime)) ; le bouton « ENTER VR » apparaît.
 
 ## Lancer
 
@@ -196,6 +207,7 @@ rendus/               aperçus
 | AR sur iPhone / iPad (AR Quick Look) | ⏳ à tester (fichiers USDZ vérifiés : axe Y, mètres, noms ASCII) |
 | Menu AR sur PC (QR code) | ✅ testé (Chrome PC) |
 | Décor laboratoire : affichage, bouton marche / arrêt | ✅ testé (Chrome PC) |
+| VR : téléportation, rotation par crans, menu main gauche, saisie et retour des pièces | ✅ testé avec l'émulateur IWER (Quest 3 simulé) ; ⏳ à tester sur un vrai casque |
 
 ## Avertissement
 

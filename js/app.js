@@ -10,6 +10,13 @@ import { XRControllerModelFactory } from 'three/addons/webxr/XRControllerModelFa
 
 const $ = (id) => document.getElementById(id);
 
+// outil de test : ?emulateur installe un casque Meta Quest 3 simulé (IWER) pour essayer la VR sans casque
+if (new URLSearchParams(location.search).has('emulateur')) {
+  const { XRDevice, metaQuest3 } = await import('https://unpkg.com/iwer@2.9.2/build/iwer.module.js');
+  window.xrDevice = new XRDevice(metaQuest3);
+  window.xrDevice.installRuntime({ forceInstall: true });
+}
+
 const REGIONS = [
   ['tout', 'Tout'], ['tete', 'Tête'], ['colonne', 'Colonne'], ['thorax', 'Thorax'],
   ['abdomen', 'Abdomen'], ['bassin', 'Bassin'], ['membre_sup', 'Membres sup.'], ['membre_inf', 'Membres inf.'],
@@ -57,6 +64,10 @@ scene.environmentIntensity = 0.6;
 const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.01, 50);
 const VUE_INITIALE = { pos: new THREE.Vector3(1.1, 1.35, 3.0), cible: new THREE.Vector3(0, 0.92, 0) };
 camera.position.copy(VUE_INITIALE.pos);
+// en VR, la caméra et les manettes sont portées par le « joueur » : le déplacer téléporte l'utilisateur
+const joueur = new THREE.Group();
+joueur.name = 'Joueur';
+joueur.add(camera);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.target.copy(VUE_INITIALE.cible);
@@ -80,6 +91,7 @@ const grille = new THREE.PolarGridHelper(1.2, 8, 6, 64, 0x30363d, 0x30363d);
 grille.position.y = 0.001;
 sol.add(grille);
 scene.add(sol);
+scene.add(joueur);
 
 // décor : laboratoire d'anatomie (modeles/labo.glb), affiché sur PC et en VR, masqué en AR
 const labo = new THREE.Group();
@@ -147,6 +159,7 @@ async function chargerCouche(couche) {
     o.userData.emissiveBase = o.material.emissive ? o.material.emissive.clone() : null;
     o.userData.posOrigine = o.position.clone();
     o.userData.echelleOrigine = o.scale.clone();
+    o.userData.quatOrigine = o.quaternion.clone();
     // direction d'éclatement, calculée dans le repère du corps
     o.geometry.computeBoundingSphere();
     centre.copy(o.geometry.boundingSphere.center).applyMatrix4(o.matrixWorld);
@@ -507,14 +520,19 @@ for (let i = 0; i < 2; i++) {
   c.addEventListener('connected', (e) => {
     c.userData.source = e.data;
     rayon.visible = e.data.targetRayMode === 'tracked-pointer';
+    if (e.data.handedness === 'left') c.add(menuVR);      // le menu est porté par la main gauche
   });
-  c.addEventListener('disconnected', () => { c.userData.source = null; rayon.visible = false; });
+  c.addEventListener('disconnected', () => {
+    c.userData.source = null; rayon.visible = false;
+    if (menuVR.parent === c) c.remove(menuVR);
+  });
   c.addEventListener('select', () => surSelectXR(c));
-  c.addEventListener('squeeze', () => surSqueezeXR());
-  scene.add(c);
+  c.addEventListener('squeezestart', () => saisir(c));
+  c.addEventListener('squeezeend', () => lacher(c));
+  joueur.add(c);
   const g = renderer.xr.getControllerGrip(i);
   g.add(factory.createControllerModel(g));
-  scene.add(g);
+  joueur.add(g);
   manettes.push(c);
 }
 
@@ -528,12 +546,9 @@ function rayonManette(c) {
 function surSelectXR(c) {
   if (etat.xr === 'ar' && !etat.arPose) { poserAR(); return; }
   rayonManette(c);
+  if (etat.xr === 'vr' && cliquerMenuVR(c)) return;
   const m = toucher(raycaster);
   if (m) selectionner(m);
-}
-function surSqueezeXR() {
-  if (!etat.selection) return;
-  $('btnIsoler').click();
 }
 
 function poserAR() {
@@ -604,7 +619,7 @@ function majPanneau3D() {
     ctx.fillStyle = '#e6edf3'; ctx.font = '36px system-ui, sans-serif';
     let y = lignes(ctx, 'Visez un élément avec la manette et appuyez sur la gâchette pour afficher sa fiche.', 40, 140, 940, 48);
     ctx.fillStyle = '#8b949e'; ctx.font = '30px system-ui, sans-serif';
-    y = lignes(ctx, 'Joystick gauche/droite : tourner le corps · haut/bas : vue éclatée · Poignée : isoler l’élément choisi.', 40, y + 30, 940, 42);
+    y = lignes(ctx, 'Joystick droit : pousser pour viser le sol et se téléporter, gauche/droite pour pivoter. Joystick gauche : tourner le corps, vue éclatée. Poignée : saisir une pièce (elle revient à sa place quand on la lâche). Bouton X : menu.', 40, y + 30, 940, 42);
   } else {
     const info = m.userData.info;
     const f = m.userData.couche.fiches[info.id] || {};
@@ -650,8 +665,12 @@ renderer.xr.addEventListener('sessionstart', () => {
     corps.scale.setScalar(1);
     sol.position.copy(corps.position);
     labo.position.set(corps.position.x, 0, corps.position.z);
+    joueur.position.set(0, 0, 0);
+    joueur.rotation.set(0, 0, 0);
     placerPanneau3D();
+    dessinerMenuVR();
   }
+  menuVR.visible = !ar;
   panneau3D.visible = !domOverlay;
   majPanneau3D();
   hitTestDemande = false;
@@ -659,6 +678,12 @@ renderer.xr.addEventListener('sessionstart', () => {
 });
 
 renderer.xr.addEventListener('sessionend', () => {
+  for (const c of [...saisies.keys()]) lacher(c);
+  visee = null;
+  arc.visible = marqueTP.visible = false;
+  menuVR.visible = false;
+  joueur.position.set(0, 0, 0);
+  joueur.rotation.set(0, 0, 0);
   etat.xr = null;
   majDecor();
   sol.position.set(0, 0, 0);
@@ -696,6 +721,9 @@ function majHitTest(frame) {
 }
 
 // joysticks (VR) : rotation du corps et vue éclatée
+// En VR : main droite = déplacement (pousser vers l'avant : viser, relâcher : téléporter ;
+// gauche/droite : tourner de 30°) ; main gauche = rotation du corps et vue éclatée ; X = menu.
+const boutonsAvant = new Map();
 function majManettes(dt) {
   const session = renderer.xr.getSession();
   if (!session) return;
@@ -703,11 +731,283 @@ function majManettes(dt) {
     const gp = src.gamepad;
     if (!gp || gp.axes.length < 4) continue;
     const ax = gp.axes[2], ay = gp.axes[3];
+    if (etat.xr === 'vr' && src.handedness === 'right') {
+      const c = manettes.find((m) => m.userData.source === src);
+      if (ay < -0.6 && c) visee = c;
+      else if (visee === c && ay > -0.3) { if (cibleValide) teleporter(marqueTP.position); visee = null; }
+      if (Math.abs(ax) > 0.7 && cranPret) { tournerCran(-Math.sign(ax) * Math.PI / 6); cranPret = false; }
+      else if (Math.abs(ax) < 0.3) cranPret = true;
+      continue;
+    }
     if (Math.abs(ax) > 0.2) { corps.rotation.y += ax * dt * 1.5; if (etat.xr === 'vr') placerPanneau3D(); }
     if (Math.abs(ay) > 0.2) {
       etat.eclateCible = THREE.MathUtils.clamp(etat.eclateCible - ay * dt * 0.8, 0, 1);
       $('eclate').value = Math.round(etat.eclateCible * 100);
+      if (etat.xr === 'vr') dessinerMenuVR();
     }
+    // bouton X (main gauche) : afficher / masquer le menu
+    const x = !!gp.buttons[4]?.pressed;
+    if (src.handedness === 'left' && x && !boutonsAvant.get(src)) menuVR.visible = !menuVR.visible;
+    boutonsAvant.set(src, x);
+  }
+}
+
+// ------------------------------------------------------------------ VR : déplacement dans le laboratoire
+const _v = new THREE.Vector3();
+const AXE_Y = new THREE.Vector3(0, 1, 0);
+const arc = new THREE.Line(new THREE.BufferGeometry().setFromPoints(Array.from({ length: 40 }, () => new THREE.Vector3())),
+  new THREE.LineBasicMaterial({ color: 0x3fb950 }));
+arc.frustumCulled = false;
+arc.visible = false;
+scene.add(arc);
+const marqueTP = new THREE.Mesh(new THREE.RingGeometry(0.16, 0.22, 40).rotateX(-Math.PI / 2),
+  new THREE.MeshBasicMaterial({ color: 0x3fb950, transparent: true, opacity: 0.85, depthTest: false }));
+marqueTP.visible = false;
+scene.add(marqueTP);
+let visee = null;        // manette qui vise un point de téléportation
+let cibleValide = false;
+let cranPret = true;
+// zone libre de la salle (repère du laboratoire) : hors des meubles et des murs
+const ZONE = { x0: -3.3, x1: 3.15, z0: -3.1, z1: 4.6 };
+
+function majArc() {
+  arc.visible = marqueTP.visible = !!visee;
+  if (!visee) return;
+  const o = _v.setFromMatrixPosition(visee.matrixWorld).clone();
+  const v = new THREE.Vector3(0, 0, -1).applyMatrix4(mat4.identity().extractRotation(visee.matrixWorld)).multiplyScalar(7);
+  const pts = arc.geometry.attributes.position;
+  let fin = null;
+  const p = new THREE.Vector3();
+  for (let i = 0; i < pts.count; i++) {
+    const t = i * 0.035;
+    if (!fin) {
+      p.copy(o).addScaledVector(v, t);
+      p.y += -4.9 * t * t;
+      if (p.y <= 0) { p.y = 0; fin = p.clone(); }
+    }
+    pts.setXYZ(i, p.x, p.y, p.z);
+  }
+  pts.needsUpdate = true;
+  cibleValide = false;
+  if (fin) {
+    const lx = fin.x - labo.position.x, lz = fin.z - labo.position.z;
+    cibleValide = etat.labo ? (lx > ZONE.x0 && lx < ZONE.x1 && lz > ZONE.z0 && lz < ZONE.z1) : Math.hypot(lx, lz) < 6;
+    // pas à l'intérieur du corps
+    if (Math.hypot(fin.x - corps.position.x, fin.z - corps.position.z) < 0.35) cibleValide = false;
+    marqueTP.position.copy(fin);
+  }
+  marqueTP.visible = !!fin;
+  const coul = cibleValide ? 0x3fb950 : 0xf85149;
+  arc.material.color.setHex(coul);
+  marqueTP.material.color.setHex(coul);
+}
+
+// position du casque dans la scène : pose dans le repère du joueur, convertie par la transformation du joueur
+// (ne dépend pas de la dernière image rendue)
+function camMonde(cible = new THREE.Vector3()) {
+  cible.setFromMatrixPosition(renderer.xr.getCamera().matrix);
+  joueur.updateMatrixWorld();
+  return cible.applyMatrix4(joueur.matrixWorld);
+}
+
+function teleporter(p) {
+  const cam = camMonde(_v);
+  if (!Number.isFinite(cam.x) || !Number.isFinite(p.x)) return;
+  joueur.position.x += p.x - cam.x;
+  joueur.position.z += p.z - cam.z;
+}
+
+function tournerCran(angle) {
+  const cam = camMonde();
+  if (!Number.isFinite(cam.x)) return;
+  cam.y = 0;
+  joueur.position.sub(cam).applyAxisAngle(AXE_Y, angle).add(cam);
+  joueur.rotation.y += angle;
+}
+
+// ------------------------------------------------------------------ VR : menu porté par la main gauche
+const MW = 1024, MH = 1180;
+const toileMenu = document.createElement('canvas');
+toileMenu.width = MW; toileMenu.height = MH;
+const textureMenu = new THREE.CanvasTexture(toileMenu);
+textureMenu.colorSpace = THREE.SRGBColorSpace;
+const menuVR = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26 * MH / MW),
+  new THREE.MeshBasicMaterial({ map: textureMenu, transparent: true }));
+menuVR.position.set(0, 0.17, -0.1);
+menuVR.rotation.x = -0.45;
+menuVR.visible = false;
+let zonesMenu = [];
+let survolMenu = -1;
+
+function cliquer(id) { $(id).click(); }
+function majCaseCouche(c, visible) {
+  const i = etat.couches.indexOf(c);
+  const cb = $('couches').children[i].querySelector('input[type=checkbox]');
+  if (cb.checked !== visible) cb.click();
+}
+function majOpaciteCouche(c, delta) {
+  const i = etat.couches.indexOf(c);
+  const rg = $('couches').children[i].querySelector('input[type=range]');
+  rg.value = THREE.MathUtils.clamp(Number(rg.value) + delta, 0, 100);
+  rg.dispatchEvent(new Event('input'));
+}
+
+function dessinerMenuVR() {
+  const ctx = toileMenu.getContext('2d');
+  ctx.clearRect(0, 0, MW, MH);
+  ctx.fillStyle = 'rgba(13,17,23,0.94)';
+  ctx.strokeStyle = '#30363d'; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.roundRect(4, 4, MW - 8, MH - 8, 30); ctx.fill(); ctx.stroke();
+  zonesMenu = [];
+  const bouton = (x, y, w, h, texte, on, action, couleur) => {
+    const i = zonesMenu.length;
+    zonesMenu.push({ x, y, w, h, action });
+    ctx.fillStyle = i === survolMenu ? '#30496b' : on ? '#1f3a5f' : '#21262d';
+    ctx.strokeStyle = on ? '#58a6ff' : '#30363d'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.roundRect(x, y, w, h, 14); ctx.fill(); ctx.stroke();
+    let tx = x + w / 2;
+    if (couleur) {
+      ctx.fillStyle = couleur; ctx.beginPath(); ctx.arc(x + 30, y + h / 2, 12, 0, 7); ctx.fill();
+      tx += 14;
+    }
+    ctx.fillStyle = on ? '#e6edf3' : '#8b949e';
+    ctx.font = '600 30px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(texte, tx, y + h / 2 + 1);
+  };
+  const titre = (texte, y) => {
+    ctx.fillStyle = '#58a6ff'; ctx.font = '600 28px system-ui, sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillText(texte, 36, y);
+  };
+  ctx.fillStyle = '#e6edf3'; ctx.font = '600 40px system-ui, sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('Menu', 36, 64);
+  ctx.fillStyle = '#8b949e'; ctx.font = '26px system-ui, sans-serif';
+  ctx.fillText('visez avec la main droite · X : masquer', 160, 62);
+
+  let y = 120;
+  titre('COUCHES', y); y += 18;
+  for (const c of etat.couches.filter((k) => k.def.disponible)) {
+    bouton(36, y, 560, 62, c.def.nom, c.visible, () => majCaseCouche(c, !c.visible), c.def.couleur);
+    bouton(614, y, 90, 62, '−', true, () => majOpaciteCouche(c, -25));
+    ctx.fillStyle = '#c9d1d9'; ctx.font = '30px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(`${Math.round(c.opacite * 100)} %`, 776, y + 32);
+    bouton(848, y, 90, 62, '+', true, () => majOpaciteCouche(c, 25));
+    y += 74;
+  }
+  y += 40; titre('RÉGIONS', y); y += 18;
+  REGIONS.forEach(([id, nom], k) => {
+    const col = k % 4, lig = Math.floor(k / 4);
+    bouton(36 + col * 230, y + lig * 74, 216, 62, nom, etat.region === id, () => choisirRegion(id));
+  });
+  y += 148 + 40; titre('ANIMATIONS', y); y += 18;
+  const contractile = etat.selection && estContractile(etat.selection);
+  bouton(36, y, 296, 62, 'Cœur', etat.battements, () => cliquer('btnBattements'));
+  bouton(346, y, 296, 62, 'Respiration', etat.respiration, () => cliquer('btnRespiration'));
+  bouton(656, y, 296, 62, etat.contraction ? 'Relâcher' : 'Contracter', !!etat.contraction,
+    () => { if (contractile) cliquer('btnContracter'); });
+  y += 74 + 40; titre('VUE', y); y += 18;
+  bouton(36, y, 90, 62, '−', true, () => { etat.eclateCible = Math.max(0, etat.eclateCible - 0.25); });
+  ctx.fillStyle = '#c9d1d9'; ctx.font = '30px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(`Éclatée ${Math.round(etat.eclateCible * 100)} %`, 236, y + 32);
+  bouton(346, y, 90, 62, '+', true, () => { etat.eclateCible = Math.min(1, etat.eclateCible + 0.25); });
+  bouton(452, y, 240, 62, etat.isole ? 'Tout afficher' : 'Isoler', etat.isole, () => { if (etat.selection) cliquer('btnIsoler'); });
+  bouton(706, y, 246, 62, 'Laboratoire', etat.labo, () => cliquer('btnLabo'));
+  y += 74;
+  bouton(36, y, 440, 62, 'Revenir devant le corps', true, () => { joueur.position.set(0, 0, 0); joueur.rotation.set(0, 0, 0); });
+  bouton(490, y, 462, 62, 'Désélectionner', !!etat.selection, () => selectionner(null));
+  textureMenu.needsUpdate = true;
+}
+
+const _hits = [];
+function zoneMenu(c) {
+  if (!menuVR.visible || !menuVR.parent || menuVR.parent === c) return null;
+  rayonManette(c);
+  _hits.length = 0;
+  menuVR.raycast(raycaster, _hits);
+  if (!_hits.length) return null;
+  const uv = _hits[0].uv;
+  const px = uv.x * MW, py = (1 - uv.y) * MH;
+  const i = zonesMenu.findIndex((z) => px >= z.x && px <= z.x + z.w && py >= z.y && py <= z.y + z.h);
+  return { i, distance: _hits[0].distance };
+}
+
+function cliquerMenuVR(c) {
+  const z = zoneMenu(c);
+  if (!z) return false;          // le rayon ne touche pas le menu
+  if (z.i >= 0) zonesMenu[z.i].action();
+  dessinerMenuVR();
+  return true;
+}
+
+// ------------------------------------------------------------------ VR : saisir une pièce et l'examiner
+const saisies = new Map();   // manette -> {m, t0, de, vers}
+const retours = [];          // pièces relâchées qui reviennent à leur place
+
+function saisir(c) {
+  if (etat.xr !== 'vr' || saisies.has(c)) return;
+  rayonManette(c);
+  if (zoneMenu(c)) return;
+  const m = toucher(raycaster);
+  if (!m || m.userData.saisi) return;
+  if (etat.contraction) arreterContraction();
+  const k = retours.findIndex((r) => r.m === m);
+  if (k >= 0) retours.splice(k, 1);
+  m.userData.saisi = true;
+  m.userData.parentOrigine = m.parent;
+  c.attach(m);
+  // amener la pièce dans la main : son centre à quelques centimètres devant la manette
+  m.geometry.computeBoundingSphere();
+  const bs = m.geometry.boundingSphere;
+  const centre = bs.center.clone().multiply(m.scale).applyQuaternion(m.quaternion).add(m.position);
+  const rayon = bs.radius * m.scale.x;
+  const vers = m.position.clone().add(new THREE.Vector3(0, 0, -(0.06 + rayon)).sub(centre));
+  saisies.set(c, { m, t0: performance.now(), de: m.position.clone(), vers });
+  selectionner(m);
+  c.userData.source?.gamepad?.hapticActuators?.[0]?.pulse?.(0.4, 40);
+}
+
+function lacher(c) {
+  const s = saisies.get(c);
+  if (!s) return;
+  saisies.delete(c);
+  s.m.userData.parentOrigine.attach(s.m);
+  retours.push({ m: s.m, t0: performance.now(), de: s.m.position.clone(), deQ: s.m.quaternion.clone() });
+}
+
+const lisse = (k) => (k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2);
+function animerSaisies() {
+  const now = performance.now();
+  for (const s of saisies.values()) {
+    const k = Math.min(1, (now - s.t0) / 300);
+    s.m.position.lerpVectors(s.de, s.vers, lisse(k));
+  }
+  for (let i = retours.length - 1; i >= 0; i--) {
+    const r = retours[i], m = r.m;
+    const k = Math.min(1, (now - r.t0) / 700);
+    _v.copy(m.userData.posOrigine).addScaledVector(m.userData.dirEclate, etat.eclate);
+    m.position.lerpVectors(r.de, _v, lisse(k));
+    m.quaternion.slerpQuaternions(r.deQ, m.userData.quatOrigine, lisse(k));
+    if (k >= 1) { m.userData.saisi = false; retours.splice(i, 1); }
+  }
+}
+
+// ------------------------------------------------------------------ VR : mise à jour à chaque image
+let horlogeMenu = 0;
+function majVR() {
+  majArc();
+  animerSaisies();
+  // survol du menu et longueur des rayons
+  let survol = -1;
+  for (const c of manettes) {
+    const z = zoneMenu(c);
+    if (z) survol = z.i;
+    c.userData.rayon.scale.z = z ? z.distance : 3;
+    c.userData.rayon.visible = !!c.userData.source && c.userData.source.targetRayMode === 'tracked-pointer' && visee !== c;
+  }
+  const now = performance.now();
+  if (survol !== survolMenu || now - horlogeMenu > 500) {   // l'état peut aussi changer ailleurs (fiche, sélection)
+    survolMenu = survol;
+    horlogeMenu = now;
+    if (menuVR.visible) dessinerMenuVR();
   }
 }
 
@@ -750,6 +1050,7 @@ function animerRespiration(t) {
   const v = new THREE.Vector3();
   for (const r of RESPIRATION) {
     const m = r.m;
+    if (m.userData.saisi) continue;
     m.position.copy(m.userData.posOrigine).addScaledVector(m.userData.dirEclate, etat.eclate);
     m.scale.copy(m.userData.echelleOrigine);
     if (r.etirement) {
@@ -838,6 +1139,7 @@ renderer.setAnimationLoop((t, frame) => {
   if (Math.abs(etat.eclate - etat.eclateCible) > 1e-4) {
     etat.eclate += (etat.eclateCible - etat.eclate) * Math.min(1, dt * 8);
     for (const m of etat.meshes) {
+      if (m.userData.saisi) continue;
       m.position.copy(m.userData.posOrigine).addScaledVector(m.userData.dirEclate, etat.eclate);
     }
   }
@@ -850,6 +1152,7 @@ renderer.setAnimationLoop((t, frame) => {
   }
   animerRespiration(t / 1000);
   animerContraction();
+  if (etat.xr === 'vr') majVR();
 
   if (!etat.xr) {
     if (anim) {
@@ -863,8 +1166,8 @@ renderer.setAnimationLoop((t, frame) => {
     controls.update();
   } else if (panneau3D.visible) {
     // le panneau regarde l'utilisateur
-    const cam = renderer.xr.getCamera();
-    panneau3D.lookAt(cam.position.x, panneau3D.position.y, cam.position.z);
+    const cam = camMonde(_v);
+    panneau3D.lookAt(cam.x, panneau3D.position.y, cam.z);
   }
   renderer.render(scene, camera);
 });
@@ -879,3 +1182,8 @@ demarrer().catch((err) => {
   console.error(err);
   $('chargement').textContent = `Erreur de chargement : ${err.message}. Ouvrez la page via un serveur web (voir README).`;
 });
+
+// outil de test (mode émulateur uniquement) : accès aux objets de la scène depuis la console
+if (window.xrDevice) {
+  window.__corps = { THREE, etat, corps, joueur, menuVR, labo, marqueTP, zones: () => zonesMenu, MW, MH, manettes, renderer, teleporter };
+}
