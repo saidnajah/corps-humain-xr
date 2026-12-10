@@ -29,6 +29,8 @@ const etat = {
   eclate: 0, eclateCible: 0,
   rotationAuto: false,
   battements: true,       // animation du cœur
+  respiration: true,      // poumons, diaphragme, peau du tronc
+  contraction: null,      // maillages du muscle en cours de contraction
   xr: null,               // null | 'vr' | 'ar'
   arPose: false,
   echelleAR: 0.3,
@@ -105,6 +107,7 @@ async function demarrer() {
   construireUICouches();
   construireRegions();
   await Promise.all(etat.couches.filter((c) => c.def.disponible).map(chargerCouche));
+  preparerRespiration();
   $('chargement').hidden = true;
   construireListe();
   appliquerVisibilite();
@@ -281,6 +284,7 @@ function selectionner(m) {
   etat.selection = m;
   if (!m) {
     $('fiche').hidden = true;
+    arreterContraction();
     etat.isole = false;
     $('btnIsoler').classList.remove('on');
     appliquerVisibilite();
@@ -299,6 +303,8 @@ function selectionner(m) {
   $('ficheRole').textContent = f.role || '—';
   $('ficheDetail').textContent = f.detail || '—';
   $('ficheAnecdote').textContent = f.anecdote || '—';
+  $('btnContracter').hidden = !estContractile(m);
+  arreterContraction();
   $('fiche').hidden = false;
   if (etat.isole) appliquerVisibilite();
   majPanneau3D();
@@ -334,6 +340,18 @@ $('btnRotation').addEventListener('click', () => {
 $('btnBattements').addEventListener('click', () => {
   etat.battements = !etat.battements;
   $('btnBattements').classList.toggle('on', etat.battements);
+});
+$('btnRespiration').addEventListener('click', () => {
+  etat.respiration = !etat.respiration;
+  $('btnRespiration').classList.toggle('on', etat.respiration);
+});
+$('btnContracter').addEventListener('click', () => {
+  if (etat.contraction) { arreterContraction(); return; }
+  if (!etat.selection || !estContractile(etat.selection)) return;
+  etat.contraction = { meshes: etat.meshes.filter((x) => memeOs(x, etat.selection)), t0: performance.now() };
+  for (const m of etat.contraction.meshes) { preparerAxe(m); m.matrixAutoUpdate = false; }
+  $('btnContracter').classList.add('on');
+  $('btnContracter').textContent = 'Relâcher';
 });
 $('eclate').addEventListener('input', (e) => { etat.eclateCible = e.target.value / 100; });
 $('replier').addEventListener('click', () => {
@@ -633,6 +651,122 @@ function majManettes(dt) {
   }
 }
 
+// ------------------------------------------------------------------ respiration
+// 15 cycles / min : inspiration (40 %) puis expiration plus lente. Les poumons se dilatent depuis leur
+// sommet (surtout vers le bas, à mesure que le diaphragme descend), la peau du tronc se soulève.
+const RESPIRATION = []; // {m, ancre (repère du parent), etirement: Vector3 à pleine inspiration, descente}
+function preparerRespiration() {
+  const parCote = {};
+  for (const m of etat.meshes) {
+    const id = m.userData.info.id;
+    if (id === 'poumon_droit' || id === 'poumon_gauche') (parCote[id] ||= []).push(m);
+  }
+  for (const lobes of Object.values(parCote)) {
+    const boite = new THREE.Box3();
+    for (const m of lobes) boite.expandByObject(m);
+    const c = boite.getCenter(new THREE.Vector3());
+    const sommet = new THREE.Vector3(c.x, boite.max.y, c.z);
+    for (const m of lobes) {
+      RESPIRATION.push({ m, ancre: m.parent.worldToLocal(sommet.clone()), etirement: new THREE.Vector3(0.035, 0.08, 0.045) });
+    }
+  }
+  for (const m of etat.meshes) {
+    const info = m.userData.info;
+    if (info.id === 'diaphragme') RESPIRATION.push({ m, descente: 0.011, aplatir: 0.12 });
+    if (info.id === 'peau' && (info.region === 'thorax' || info.region === 'abdomen')) {
+      RESPIRATION.push({ m, etirement: new THREE.Vector3(info.region === 'thorax' ? 0.015 : 0.005, 0, 0.03) });
+    }
+  }
+}
+
+let souffle = 0;   // 0 = expiration complète, 1 = inspiration complète
+function animerRespiration(t) {
+  const ph = (t / 4) % 1;
+  const cible = !etat.respiration ? 0
+    : ph < 0.4 ? 0.5 - 0.5 * Math.cos(Math.PI * ph / 0.4)
+    : 0.5 + 0.5 * Math.cos(Math.PI * (ph - 0.4) / 0.6);
+  souffle += (cible - souffle) * 0.25;
+  if (!etat.respiration && souffle < 1e-4) souffle = 0;
+  const v = new THREE.Vector3();
+  for (const r of RESPIRATION) {
+    const m = r.m;
+    m.position.copy(m.userData.posOrigine).addScaledVector(m.userData.dirEclate, etat.eclate);
+    m.scale.copy(m.userData.echelleOrigine);
+    if (r.etirement) {
+      v.copy(r.etirement).multiplyScalar(souffle).addScalar(1);
+      m.scale.multiply(v);
+      if (r.ancre) {   // dilatation autour du sommet du poumon
+        m.position.add(m.userData.posOrigine.clone().sub(r.ancre).multiply(v.subScalar(1)));
+      }
+    }
+    if (r.descente) {
+      m.position.y -= r.descente * souffle;
+      m.scale.y *= 1 - r.aplatir * souffle;
+    }
+  }
+}
+
+// ------------------------------------------------------------------ contraction d'un muscle
+// Le muscle raccourcit le long de son grand axe et s'épaissit (son volume reste à peu près constant).
+const TENDONS = new Set(['ligament_patellaire', 'tendon_calcaneen']);
+function estContractile(m) {
+  const info = m.userData.info;
+  return m.userData.couche.def.id === 'muscles' && !TENDONS.has(info.id);
+}
+
+function preparerAxe(m) {
+  if (m.userData.axe) return;
+  const pos = m.geometry.attributes.position;
+  const pas = Math.max(1, Math.floor(pos.count / 3000));
+  const c = new THREE.Vector3(), p = new THREE.Vector3();
+  let n = 0;
+  for (let i = 0; i < pos.count; i += pas) { c.add(p.fromBufferAttribute(pos, i)); n++; }
+  c.divideScalar(n);
+  const cov = [0, 0, 0, 0, 0, 0]; // xx xy xz yy yz zz
+  for (let i = 0; i < pos.count; i += pas) {
+    p.fromBufferAttribute(pos, i).sub(c);
+    cov[0] += p.x * p.x; cov[1] += p.x * p.y; cov[2] += p.x * p.z;
+    cov[3] += p.y * p.y; cov[4] += p.y * p.z; cov[5] += p.z * p.z;
+  }
+  const u = new THREE.Vector3(0.3, 1, 0.2).normalize();
+  for (let k = 0; k < 30; k++) {   // itération de la puissance : direction de plus grande dispersion
+    u.set(cov[0] * u.x + cov[1] * u.y + cov[2] * u.z,
+          cov[1] * u.x + cov[3] * u.y + cov[4] * u.z,
+          cov[2] * u.x + cov[4] * u.y + cov[5] * u.z).normalize();
+  }
+  m.userData.axe = { c, u };
+}
+
+const _mLoc = new THREE.Matrix4();
+function animerContraction() {
+  const ct = etat.contraction;
+  if (!ct) return;
+  const k = 0.5 - 0.5 * Math.cos(((performance.now() - ct.t0) / 2200) * 2 * Math.PI);  // cycle de 2,2 s
+  const a = 1 - 0.10 * k, r = 1 + 0.12 * k;   // raccourcissement, épaississement
+  for (const m of ct.meshes) {
+    const { c, u } = m.userData.axe;
+    // S = r·I + (a − r)·u·uᵀ, appliquée autour du centre c
+    const d = a - r;
+    const e = [r + d * u.x * u.x, d * u.x * u.y, d * u.x * u.z,
+               d * u.y * u.x, r + d * u.y * u.y, d * u.y * u.z,
+               d * u.z * u.x, d * u.z * u.y, r + d * u.z * u.z];
+    const tx = c.x - (e[0] * c.x + e[1] * c.y + e[2] * c.z);
+    const ty = c.y - (e[3] * c.x + e[4] * c.y + e[5] * c.z);
+    const tz = c.z - (e[6] * c.x + e[7] * c.y + e[8] * c.z);
+    _mLoc.set(e[0], e[1], e[2], tx, e[3], e[4], e[5], ty, e[6], e[7], e[8], tz, 0, 0, 0, 1);
+    m.matrix.compose(m.position, m.quaternion, m.scale).multiply(_mLoc);
+    m.matrixWorldNeedsUpdate = true;
+  }
+}
+
+function arreterContraction() {
+  if (!etat.contraction) return;
+  for (const m of etat.contraction.meshes) m.matrixAutoUpdate = true;
+  etat.contraction = null;
+  $('btnContracter').classList.remove('on');
+  $('btnContracter').textContent = 'Contracter';
+}
+
 // ------------------------------------------------------------------ boucle
 const horloge = new THREE.Clock();
 renderer.setAnimationLoop((t, frame) => {
@@ -654,6 +788,8 @@ renderer.setAnimationLoop((t, frame) => {
   for (const m of etat.meshes) {
     if (m.userData.info.anim === 'battement') m.scale.copy(m.userData.echelleOrigine).multiplyScalar(1 - 0.06 * pouls);
   }
+  animerRespiration(t / 1000);
+  animerContraction();
 
   if (!etat.xr) {
     if (anim) {

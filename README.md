@@ -43,6 +43,14 @@ Le corps est construit **couche par couche** dans Blender, par script :
   (nom, nom latin, nombre, rôle, description, anecdote). **Isoler** n'affiche que cet os.
 - **Recherche** par nom (« fémur », « atlas », « aorte », « saphène »…).
 - **Vue éclatée** progressive, **rotation automatique**, survol à la souris avec le nom de l'os.
+- **Animations** :
+  - **battements du cœur** (environ 72 par minute) ;
+  - **respiration** (15 cycles par minute) : les poumons se dilatent vers le bas pendant que le diaphragme
+    descend et s'aplatit, et la peau du thorax et de l'abdomen se soulève ;
+  - **contraction d'un muscle** : bouton « Contracter » dans la fiche d'un muscle ; il raccourcit le long de
+    son grand axe et s'épaissit, en boucle, jusqu'à « Relâcher ». Les os ne bougent pas : c'est une
+    illustration simplifiée.
+  Les boutons « Battements du cœur » et « Respiration » (section Vue) les activent ou les arrêtent.
 - **AR (téléphone / Quest)** : détection du sol (hit-test WebXR), réticule pour poser le squelette,
   **maquette** (échelle 0,3) ou **taille réelle** (1,75 m), **Replacer**. Sur téléphone, l'interface
   HTML reste affichée par-dessus la caméra (dom-overlay).
@@ -154,6 +162,7 @@ rendus/               aperçus
 | Organes : affichage, fiches, filtre par appareil, recherche | ✅ testé (Chrome PC) |
 | Muscles : affichage, fiches, filtre superficiels / profonds, recherche | ✅ testé (Chrome PC) |
 | Peau : affichage transparent, opacité, fiche, régions | ✅ testé (Chrome PC) |
+| Animations : respiration, contraction d'un muscle | ✅ testé (Chrome PC) |
 | AR sur téléphone Android (hit-test, pose, maquette / taille réelle, sélection au doigt) | ⏳ à tester |
 | AR / VR sur Meta Quest 3 (manettes, panneau 3D, joysticks) | ⏳ à tester |
 
