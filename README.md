@@ -68,7 +68,8 @@ Le corps est construit **couche par couche** dans Blender, par script :
   - **Se déplacer** : joystick droit poussé vers l'avant = un arc vert vise le sol, relâcher = téléportation
     (arc rouge : endroit interdit, dans un meuble ou dans le corps) ; joystick droit gauche/droite = pivoter
     de 30°.
-  - **Menu porté par la main gauche** (bouton X pour le masquer), utilisé en visant avec la main droite :
+  - **Menu flottant** (≈ 60 cm de large), affiché devant soi à l'entrée en VR, un peu à gauche du regard ;
+    boutons **X ou A** pour le masquer ou le rappeler devant soi ; on vise avec une manette + gâchette :
     couches (affichage, opacité par pas de 25 %), régions, animations (cœur, respiration, contraction du
     muscle choisi), vue éclatée, isoler, décor du laboratoire, revenir devant le corps, désélectionner.
   - **Saisir une pièce** : viser un os, un organe, un muscle… et serrer la poignée. La pièce vient dans la

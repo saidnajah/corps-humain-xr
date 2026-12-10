@@ -520,11 +520,9 @@ for (let i = 0; i < 2; i++) {
   c.addEventListener('connected', (e) => {
     c.userData.source = e.data;
     rayon.visible = e.data.targetRayMode === 'tracked-pointer';
-    if (e.data.handedness === 'left') c.add(menuVR);      // le menu est porté par la main gauche
   });
   c.addEventListener('disconnected', () => {
     c.userData.source = null; rayon.visible = false;
-    if (menuVR.parent === c) c.remove(menuVR);
   });
   c.addEventListener('select', () => surSelectXR(c));
   c.addEventListener('squeezestart', () => saisir(c));
@@ -619,7 +617,7 @@ function majPanneau3D() {
     ctx.fillStyle = '#e6edf3'; ctx.font = '36px system-ui, sans-serif';
     let y = lignes(ctx, 'Visez un élément avec la manette et appuyez sur la gâchette pour afficher sa fiche.', 40, 140, 940, 48);
     ctx.fillStyle = '#8b949e'; ctx.font = '30px system-ui, sans-serif';
-    y = lignes(ctx, 'Joystick droit : pousser pour viser le sol et se téléporter, gauche/droite pour pivoter. Joystick gauche : tourner le corps, vue éclatée. Poignée : saisir une pièce (elle revient à sa place quand on la lâche). Bouton X : menu.', 40, y + 30, 940, 42);
+    y = lignes(ctx, 'Joystick droit : pousser pour viser le sol et se téléporter, gauche/droite pour pivoter. Joystick gauche : tourner le corps, vue éclatée. Poignée : saisir une pièce (elle revient à sa place quand on la lâche). Boutons X ou A : afficher le menu devant soi.', 40, y + 30, 940, 42);
   } else {
     const info = m.userData.info;
     const f = m.userData.couche.fiches[info.id] || {};
@@ -671,6 +669,7 @@ renderer.xr.addEventListener('sessionstart', () => {
     dessinerMenuVR();
   }
   menuVR.visible = !ar;
+  menuAPlacer = !ar;   // placé devant l'utilisateur dès que la pose du casque est connue
   panneau3D.visible = !domOverlay;
   majPanneau3D();
   hitTestDemande = false;
@@ -722,7 +721,7 @@ function majHitTest(frame) {
 
 // joysticks (VR) : rotation du corps et vue éclatée
 // En VR : main droite = déplacement (pousser vers l'avant : viser, relâcher : téléporter ;
-// gauche/droite : tourner de 30°) ; main gauche = rotation du corps et vue éclatée ; X = menu.
+// gauche/droite : tourner de 30°) ; main gauche = rotation du corps et vue éclatée ; X ou A = menu.
 const boutonsAvant = new Map();
 function majManettes(dt) {
   const session = renderer.xr.getSession();
@@ -731,6 +730,10 @@ function majManettes(dt) {
     const gp = src.gamepad;
     if (!gp || gp.axes.length < 4) continue;
     const ax = gp.axes[2], ay = gp.axes[3];
+    // boutons X (main gauche) ou A (main droite) : afficher le menu devant soi / le masquer
+    const bx = !!gp.buttons[4]?.pressed;
+    if (etat.xr === 'vr' && bx && !boutonsAvant.get(src)) basculerMenuVR();
+    boutonsAvant.set(src, bx);
     if (etat.xr === 'vr' && src.handedness === 'right') {
       const c = manettes.find((m) => m.userData.source === src);
       if (ay < -0.6 && c) visee = c;
@@ -745,10 +748,6 @@ function majManettes(dt) {
       $('eclate').value = Math.round(etat.eclateCible * 100);
       if (etat.xr === 'vr') dessinerMenuVR();
     }
-    // bouton X (main gauche) : afficher / masquer le menu
-    const x = !!gp.buttons[4]?.pressed;
-    if (src.handedness === 'left' && x && !boutonsAvant.get(src)) menuVR.visible = !menuVR.visible;
-    boutonsAvant.set(src, x);
   }
 }
 
@@ -815,6 +814,7 @@ function teleporter(p) {
   if (!Number.isFinite(cam.x) || !Number.isFinite(p.x)) return;
   joueur.position.x += p.x - cam.x;
   joueur.position.z += p.z - cam.z;
+  if (menuVR.visible) menuAPlacer = true;
 }
 
 function tournerCran(angle) {
@@ -823,19 +823,44 @@ function tournerCran(angle) {
   cam.y = 0;
   joueur.position.sub(cam).applyAxisAngle(AXE_Y, angle).add(cam);
   joueur.rotation.y += angle;
+  if (menuVR.visible) menuAPlacer = true;
 }
 
-// ------------------------------------------------------------------ VR : menu porté par la main gauche
+// ------------------------------------------------------------------ VR : menu flottant devant l'utilisateur
 const MW = 1024, MH = 1180;
 const toileMenu = document.createElement('canvas');
 toileMenu.width = MW; toileMenu.height = MH;
 const textureMenu = new THREE.CanvasTexture(toileMenu);
 textureMenu.colorSpace = THREE.SRGBColorSpace;
-const menuVR = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.26 * MH / MW),
+const LARGEUR_MENU = 0.62;   // mètres
+const menuVR = new THREE.Mesh(new THREE.PlaneGeometry(LARGEUR_MENU, LARGEUR_MENU * MH / MW),
   new THREE.MeshBasicMaterial({ map: textureMenu, transparent: true }));
-menuVR.position.set(0, 0.17, -0.1);
-menuVR.rotation.x = -0.45;
 menuVR.visible = false;
+menuVR.renderOrder = 10;
+scene.add(menuVR);
+let menuAPlacer = false;
+
+// à 85 cm devant le casque, à gauche du regard (≈ 30°), tourné vers l'utilisateur
+function placerMenuVR() {
+  const cam = camMonde();
+  if (!Number.isFinite(cam.x) || cam.y < 0.3) return false;   // pose du casque pas encore connue
+  const q = new THREE.Quaternion().setFromRotationMatrix(renderer.xr.getCamera().matrix).premultiply(joueur.quaternion);
+  const avant = new THREE.Vector3(0, 0, -1).applyQuaternion(q);
+  avant.y = 0;
+  if (avant.lengthSq() < 1e-4) avant.set(0, 0, -1);
+  avant.normalize().applyAxisAngle(AXE_Y, 0.55);
+  const h = LARGEUR_MENU * MH / MW;
+  menuVR.position.copy(cam).addScaledVector(avant, 0.85);
+  menuVR.position.y = cam.y - h / 2 + 0.17;   // le haut un peu au-dessus des yeux
+  menuVR.lookAt(cam.x, menuVR.position.y + 0.12, cam.z);   // légèrement incliné vers le haut
+  return true;
+}
+function basculerMenuVR() {
+  if (menuVR.visible) { menuVR.visible = false; return; }
+  menuVR.visible = true;
+  menuAPlacer = true;
+  dessinerMenuVR();
+}
 let zonesMenu = [];
 let survolMenu = -1;
 
@@ -881,7 +906,7 @@ function dessinerMenuVR() {
   ctx.fillStyle = '#e6edf3'; ctx.font = '600 40px system-ui, sans-serif'; ctx.textAlign = 'left';
   ctx.fillText('Menu', 36, 64);
   ctx.fillStyle = '#8b949e'; ctx.font = '26px system-ui, sans-serif';
-  ctx.fillText('visez avec la main droite · X : masquer', 160, 62);
+  ctx.fillText('visez avec une manette + gâchette · X ou A : masquer', 160, 62);
 
   let y = 120;
   titre('COUCHES', y); y += 18;
@@ -912,14 +937,16 @@ function dessinerMenuVR() {
   bouton(452, y, 240, 62, etat.isole ? 'Tout afficher' : 'Isoler', etat.isole, () => { if (etat.selection) cliquer('btnIsoler'); });
   bouton(706, y, 246, 62, 'Laboratoire', etat.labo, () => cliquer('btnLabo'));
   y += 74;
-  bouton(36, y, 440, 62, 'Revenir devant le corps', true, () => { joueur.position.set(0, 0, 0); joueur.rotation.set(0, 0, 0); });
+  bouton(36, y, 440, 62, 'Revenir devant le corps', true, () => {
+    joueur.position.set(0, 0, 0); joueur.rotation.set(0, 0, 0); menuAPlacer = true;
+  });
   bouton(490, y, 462, 62, 'Désélectionner', !!etat.selection, () => selectionner(null));
   textureMenu.needsUpdate = true;
 }
 
 const _hits = [];
 function zoneMenu(c) {
-  if (!menuVR.visible || !menuVR.parent || menuVR.parent === c) return null;
+  if (!menuVR.visible) return null;
   rayonManette(c);
   _hits.length = 0;
   menuVR.raycast(raycaster, _hits);
@@ -993,6 +1020,7 @@ function animerSaisies() {
 // ------------------------------------------------------------------ VR : mise à jour à chaque image
 let horlogeMenu = 0;
 function majVR() {
+  if (menuAPlacer && placerMenuVR()) { menuAPlacer = false; dessinerMenuVR(); }
   majArc();
   animerSaisies();
   // survol du menu et longueur des rayons
