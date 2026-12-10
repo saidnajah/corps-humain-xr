@@ -1,0 +1,154 @@
+{
+  "larynx": {
+    "titre": "Larynx",
+    "latin": "Larynx",
+    "nombre": "1 organe, formé de 9 cartilages",
+    "role": "Conduit l'air entre le pharynx et la trachée, protège les voies respiratoires pendant la déglutition et produit la voix.",
+    "detail": "Il est formé de cartilages reliés par des ligaments et des muscles. Le plus grand, le cartilage thyroïde, forme la saillie de la pomme d'Adam. À l'intérieur, les cordes vocales vibrent au passage de l'air. L'épiglotte se rabat sur l'entrée du larynx quand on avale.",
+    "anecdote": "La pomme d'Adam est plus saillante chez l'homme car l'angle du cartilage thyroïde est plus fermé."
+  },
+  "trachee": {
+    "titre": "Trachée et bronches",
+    "latin": "Trachea, bronchi principales",
+    "nombre": "1 trachée, 2 bronches principales",
+    "role": "Conduisent l'air du larynx jusqu'aux poumons.",
+    "detail": "La trachée mesure environ 11 cm et est maintenue ouverte par 16 à 20 anneaux de cartilage en forme de C. Elle se divise vers T4-T5 en deux bronches principales. La droite est plus courte, plus large et plus verticale que la gauche. Les bronches se ramifient ensuite plus de vingt fois jusqu'aux alvéoles.",
+    "anecdote": "Un objet inhalé par erreur tombe le plus souvent dans la bronche droite, plus verticale."
+  },
+  "thyroide": {
+    "titre": "Glande thyroïde",
+    "latin": "Glandula thyroidea",
+    "nombre": "1 glande (2 lobes reliés par un isthme)",
+    "role": "Glande endocrine qui produit les hormones thyroïdiennes, régulatrices du métabolisme et de la croissance.",
+    "detail": "Elle est située à l'avant du cou, sous le larynx, de part et d'autre de la trachée. Elle produit la thyroxine (T4) et la triiodothyronine (T3), qui contiennent de l'iode, ainsi que la calcitonine.",
+    "anecdote": "Un manque d'iode dans l'alimentation peut faire grossir la thyroïde : c'est le goitre."
+  },
+  "poumon_droit": {
+    "titre": "Poumon droit",
+    "latin": "Pulmo dexter",
+    "nombre": "1 poumon, 3 lobes (supérieur, moyen, inférieur)",
+    "role": "Organe des échanges gazeux : l'oxygène passe de l'air au sang, le dioxyde de carbone du sang à l'air.",
+    "detail": "Il est séparé en trois lobes par la scissure oblique et la scissure horizontale. Il est un peu plus court et plus large que le gauche car le foie soulève la coupole droite du diaphragme. Il est entouré par la plèvre.",
+    "anecdote": "Les deux poumons contiennent environ 300 millions d'alvéoles, soit une surface d'échange de 70 à 100 m²."
+  },
+  "poumon_gauche": {
+    "titre": "Poumon gauche",
+    "latin": "Pulmo sinister",
+    "nombre": "1 poumon, 2 lobes (supérieur, inférieur)",
+    "role": "Organe des échanges gazeux, comme le poumon droit.",
+    "detail": "Il n'a que deux lobes, séparés par la scissure oblique. Sa face médiale est creusée par l'empreinte du cœur. Le bord antérieur présente une échancrure, l'incisure cardiaque.",
+    "anecdote": "Il est environ 10 % plus petit que le poumon droit, car le cœur est décalé vers la gauche."
+  },
+  "oesophage": {
+    "titre": "Œsophage",
+    "latin": "Oesophagus",
+    "nombre": "1 conduit d'environ 25 cm",
+    "role": "Conduit les aliments du pharynx jusqu'à l'estomac.",
+    "detail": "Il descend en arrière de la trachée et du cœur, en avant de la colonne vertébrale, puis traverse le diaphragme. Les aliments progressent grâce aux contractions de sa paroi musculaire (péristaltisme). Un sphincter, à son extrémité inférieure, limite le reflux du contenu gastrique.",
+    "anecdote": "Grâce au péristaltisme, on peut avaler même la tête en bas."
+  },
+  "foie": {
+    "titre": "Foie",
+    "latin": "Hepar",
+    "nombre": "1 organe, environ 1,5 kg",
+    "role": "Transforme et stocke les nutriments, fabrique la bile et des protéines du sang, et élimine de nombreuses substances toxiques.",
+    "detail": "C'est la plus grosse glande du corps. Il occupe la partie droite de l'abdomen sous le diaphragme, protégé par les côtes. Il reçoit le sang de l'artère hépatique et de la veine porte, qui apporte les nutriments absorbés par l'intestin.",
+    "anecdote": "C'est le seul organe capable de repousser : il peut se régénérer après l'ablation d'une grande partie de son volume."
+  },
+  "vesicule_biliaire": {
+    "titre": "Vésicule biliaire",
+    "latin": "Vesica biliaris",
+    "nombre": "1",
+    "role": "Stocke et concentre la bile produite par le foie, puis la libère dans le duodénum pendant la digestion.",
+    "detail": "C'est un petit sac en forme de poire, logé sous la face inférieure du foie. Au moment d'un repas gras, elle se contracte et envoie la bile vers le duodénum par le canal cholédoque. La bile aide à digérer les graisses.",
+    "anecdote": "Les calculs biliaires se forment quand des composants de la bile cristallisent dans la vésicule."
+  },
+  "estomac": {
+    "titre": "Estomac",
+    "latin": "Gaster",
+    "nombre": "1",
+    "role": "Stocke les aliments, les brasse et commence leur digestion grâce au suc gastrique acide.",
+    "detail": "Il est situé dans la partie supérieure gauche de l'abdomen, sous le diaphragme. On distingue le cardia (arrivée de l'œsophage), le fundus, le corps, l'antre et le pylore, qui contrôle le passage vers le duodénum. Sa paroi contient trois couches de muscles.",
+    "anecdote": "Vide, il contient environ 50 ml ; il peut se dilater jusqu'à 1,5 litre ou plus après un repas."
+  },
+  "rate": {
+    "titre": "Rate",
+    "latin": "Lien (Splen)",
+    "nombre": "1",
+    "role": "Filtre le sang, élimine les globules rouges usés et participe aux défenses immunitaires.",
+    "detail": "Elle est située en haut à gauche de l'abdomen, derrière l'estomac, protégée par les côtes 9 à 11. Elle contient de nombreux globules blancs et réagit aux infections du sang.",
+    "anecdote": "On peut vivre sans rate, mais le risque de certaines infections graves augmente."
+  },
+  "pancreas": {
+    "titre": "Pancréas",
+    "latin": "Pancreas",
+    "nombre": "1 (tête, corps, queue)",
+    "role": "Glande double : il produit le suc pancréatique digestif et des hormones qui régulent la glycémie (insuline, glucagon).",
+    "detail": "Il est allongé en travers de l'abdomen, derrière l'estomac. Sa tête est logée dans la courbe du duodénum, sa queue atteint la rate. Le suc pancréatique est déversé dans le duodénum. Les hormones sont produites par les îlots de Langerhans.",
+    "anecdote": "Le diabète de type 1 survient quand le système immunitaire détruit les cellules qui produisent l'insuline."
+  },
+  "duodenum": {
+    "titre": "Duodénum",
+    "latin": "Duodenum",
+    "nombre": "1 segment d'environ 25 cm",
+    "role": "Première partie de l'intestin grêle : il reçoit le contenu de l'estomac, la bile et le suc pancréatique.",
+    "detail": "Il forme un C autour de la tête du pancréas. La bile et le suc pancréatique y arrivent par la papille duodénale. Il neutralise l'acidité venant de l'estomac et poursuit la digestion.",
+    "anecdote": "Son nom vient du latin duodeni, « douze » : sa longueur a été estimée à douze travers de doigt."
+  },
+  "intestin_grele": {
+    "titre": "Intestin grêle",
+    "latin": "Intestinum tenue (jejunum, ileum)",
+    "nombre": "1 tube de 5 à 7 m",
+    "role": "Termine la digestion et absorbe la plus grande partie des nutriments.",
+    "detail": "Après le duodénum viennent le jéjunum puis l'iléon, repliés en anses au centre de l'abdomen. Sa paroi est couverte de replis et de villosités, ce qui multiplie la surface d'absorption. L'iléon rejoint le gros intestin au niveau du cæcum.",
+    "anecdote": "Ici, il est représenté beaucoup plus court qu'en réalité, pour rester lisible."
+  },
+  "gros_intestin": {
+    "titre": "Gros intestin (côlon)",
+    "latin": "Intestinum crassum, colon",
+    "nombre": "1 tube d'environ 1,5 m",
+    "role": "Absorbe l'eau et les sels minéraux, et forme les selles.",
+    "detail": "Il commence par le cæcum, auquel est attaché l'appendice, puis forme un cadre autour de l'intestin grêle. Il comprend le côlon ascendant, transverse, descendant et sigmoïde. Ses bosselures sont appelées haustrations. Il abrite une flore bactérienne très abondante.",
+    "anecdote": "Le microbiote intestinal compte à peu près autant de bactéries que le corps compte de cellules humaines."
+  },
+  "rectum": {
+    "titre": "Rectum et canal anal",
+    "latin": "Rectum, canalis analis",
+    "nombre": "1 segment d'environ 15 cm",
+    "role": "Stocke les selles avant leur évacuation.",
+    "detail": "Il fait suite au côlon sigmoïde, descend en avant du sacrum en suivant sa courbure, puis se termine par le canal anal, fermé par deux sphincters.",
+    "anecdote": "La distension du rectum par les selles déclenche l'envie d'aller à la selle."
+  },
+  "rein": {
+    "titre": "Rein",
+    "latin": "Ren",
+    "nombre": "2",
+    "role": "Filtre le sang pour produire l'urine, et régule l'eau, les sels minéraux et la pression artérielle.",
+    "detail": "Les reins, en forme de haricot, sont situés contre la paroi postérieure de l'abdomen, de part et d'autre de la colonne (T12 à L3). Le droit est un peu plus bas, à cause du foie. Chaque rein contient environ un million de néphrons. Les vaisseaux et l'uretère passent par le hile, sur le bord médial.",
+    "anecdote": "Les reins filtrent environ 180 litres de plasma par jour, mais n'en éliminent qu'environ 1,5 litre sous forme d'urine."
+  },
+  "glande_surrenale": {
+    "titre": "Glande surrénale",
+    "latin": "Glandula suprarenalis",
+    "nombre": "2",
+    "role": "Glandes endocrines qui produisent l'adrénaline et le cortisol, les hormones du stress, ainsi que l'aldostérone.",
+    "detail": "Elles coiffent le pôle supérieur de chaque rein. La partie centrale (médullosurrénale) sécrète l'adrénaline. La partie périphérique (corticosurrénale) produit le cortisol et l'aldostérone, qui régule l'eau et le sel.",
+    "anecdote": "Le pic d'adrénaline accélère le cœur et la respiration en quelques secondes face à un danger."
+  },
+  "uretere": {
+    "titre": "Uretère",
+    "latin": "Ureter",
+    "nombre": "2 conduits de 25 à 30 cm",
+    "role": "Conduisent l'urine du rein jusqu'à la vessie.",
+    "detail": "Chaque uretère quitte le hile du rein, descend le long de la paroi postérieure de l'abdomen, croise les vaisseaux iliaques puis entre dans la vessie par sa face postérieure. Des contractions de sa paroi font progresser l'urine.",
+    "anecdote": "Un calcul bloqué dans l'uretère provoque une douleur très intense, la colique néphrétique."
+  },
+  "vessie": {
+    "titre": "Vessie",
+    "latin": "Vesica urinaria",
+    "nombre": "1",
+    "role": "Réservoir qui stocke l'urine avant la miction.",
+    "detail": "Elle est située dans le bassin, juste derrière la symphyse pubienne. Sa paroi musculaire, le détrusor, se contracte pour la vider. L'urine sort par l'urètre, contrôlé par des sphincters.",
+    "anecdote": "Le besoin d'uriner apparaît en général vers 200 à 300 ml, alors qu'elle peut en contenir davantage."
+  }
+}

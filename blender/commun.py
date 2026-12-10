@@ -144,6 +144,55 @@ class Forme:
         self.ellipsoide(p0, r0)
         self.ellipsoide(p1, r1)
 
+    def loft(self, anneaux):
+        """Volume fermé passant par une suite d'anneaux (listes de points de même longueur)."""
+        bm = self.bm
+        A = [[bm.verts.new(V(p)) for p in an] for an in anneaux]
+        n = len(A[0])
+        for a, b in zip(A[:-1], A[1:]):
+            for k in range(n):
+                k2 = (k + 1) % n
+                bm.faces.new((a[k], a[k2], b[k2], b[k]))
+        for an, sens in ((A[0], -1), (A[-1], 1)):
+            c = bm.verts.new(sum((v.co for v in an), V()) / n)
+            for k in range(n):
+                k2 = (k + 1) % n
+                bm.faces.new((an[k], an[k2], c) if sens < 0 else (an[k2], an[k], c))
+
+    def voxels(self, dedans, mini, maxi, pas):
+        """Volume formé des cellules d'une grille où dedans(point) est vrai (surface en marches,
+        à remailler et lisser ensuite)."""
+        nx, ny, nz = (int(math.ceil((maxi[k] - mini[k]) / pas)) for k in range(3))
+        plein = set()
+        for i in range(nx):
+            for j in range(ny):
+                for k in range(nz):
+                    if dedans(V((mini[0] + (i + 0.5) * pas, mini[1] + (j + 0.5) * pas, mini[2] + (k + 0.5) * pas))):
+                        plein.add((i, j, k))
+        bm = self.bm
+        sommets = {}
+
+        def sv(i, j, k):
+            cle = (i, j, k)
+            if cle not in sommets:
+                sommets[cle] = bm.verts.new(V((mini[0] + i * pas, mini[1] + j * pas, mini[2] + k * pas)))
+            return sommets[cle]
+
+        faces = (((1, 0, 0), [(1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)]),
+                 ((-1, 0, 0), [(0, 0, 0), (0, 0, 1), (0, 1, 1), (0, 1, 0)]),
+                 ((0, 1, 0), [(0, 1, 0), (0, 1, 1), (1, 1, 1), (1, 1, 0)]),
+                 ((0, -1, 0), [(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)]),
+                 ((0, 0, 1), [(0, 0, 1), (1, 0, 1), (1, 1, 1), (0, 1, 1)]),
+                 ((0, 0, -1), [(0, 0, 0), (0, 1, 0), (1, 1, 0), (1, 0, 0)]))
+        for (i, j, k) in plein:
+            for (di, dj, dk), coins in faces:
+                if (i + di, j + dj, k + dk) not in plein:
+                    try:
+                        bm.faces.new([sv(i + a, j + b, k + c) for a, b, c in coins])
+                    except ValueError:
+                        pass
+        return len(plein)
+
     def plaque(self, grille, epaisseur):
         """Plaque fermée épaisse à partir d'une grille de points [i][j] (surface médiane)."""
         nu, nv = len(grille), len(grille[0])
@@ -310,3 +359,68 @@ def supprimer(objets):
         bpy.data.objects.remove(ob, do_unlink=True)
         if me and me.users == 0:
             bpy.data.meshes.remove(me)
+
+
+def appliquer_allegement(ob, ratio):
+    if ratio >= 1:
+        return
+    dc = ob.modifiers.new("Allegement", "DECIMATE")
+    dc.ratio = ratio
+    dg = bpy.context.evaluated_depsgraph_get()
+    nouveau = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
+    ob.modifiers.clear()
+    ancien = ob.data
+    ob.data = nouveau
+    nouveau.name = ancien.name
+    bpy.data.meshes.remove(ancien)
+
+
+def decouper(ob, classes, coll, parent):
+    """Sépare un objet en plusieurs objets selon une fonction de classement des faces.
+    classes : liste de (nom_objet, test(centre_monde) -> bool, materiau, propriétés)."""
+    loc = ob.location.copy()
+    sortie = []
+    deja = set()
+    for nom, test, mat, props in classes:
+        bm = bmesh.new()
+        bm.from_mesh(ob.data)
+        bm.faces.ensure_lookup_table()
+        a_garder = []
+        for f in bm.faces:
+            if f.index in deja:
+                continue
+            if test(f.calc_center_median() + loc):
+                a_garder.append(f.index)
+        garder = set(a_garder)
+        deja |= garder
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.index not in garder], context="FACES")
+        if not bm.faces:
+            bm.free()
+            continue
+        me = bpy.data.meshes.new(nom)
+        bm.to_mesh(me)
+        bm.free()
+        c = sum((v.co for v in me.vertices), V()) / len(me.vertices)
+        me.transform(Matrix.Translation(-c))
+        if hasattr(me, "shade_smooth"):
+            me.shade_smooth()
+        me.materials.append(mat)
+        o = bpy.data.objects.new(nom, me)
+        o.location = loc + c
+        coll.objects.link(o)
+        o.parent = parent
+        for k, v in props.items():
+            o[k] = v
+        sortie.append(o)
+    me = ob.data
+    bpy.data.objects.remove(ob, do_unlink=True)
+    bpy.data.meshes.remove(me)
+    return sortie
+
+
+def deformer(ob, fonction):
+    """Remplace chaque sommet (en coordonnées monde) par fonction(position)."""
+    loc = ob.location
+    for v in ob.data.vertices:
+        v.co = fonction(v.co + loc) - loc
+    ob.data.update()

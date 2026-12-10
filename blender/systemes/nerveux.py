@@ -8,11 +8,9 @@ type ("encephale", "moelle" ou "nerf").
 """
 import math
 
-import bmesh
-import bpy
-from mathutils import Matrix, noise
+from mathutils import noise
 
-from commun import ALLEGEMENT, V, Forme, collection, finaliser, materiau, vide
+from commun import ALLEGEMENT, V, Forme, appliquer_allegement, collection, decouper, finaliser, materiau, vide
 from squelette import COTE_CHUTE, COTES, VERT, cote_param, mx, y_colonne
 
 META = {
@@ -41,20 +39,6 @@ def rayons(r0, r1, n):
 
 
 # ------------------------------------------------------------------ outils de maillage
-def appliquer_allegement(ob, ratio):
-    if ratio >= 1:
-        return
-    dc = ob.modifiers.new("Allegement", "DECIMATE")
-    dc.ratio = ratio
-    dg = bpy.context.evaluated_depsgraph_get()
-    nouveau = bpy.data.meshes.new_from_object(ob.evaluated_get(dg))
-    ob.modifiers.clear()
-    ancien = ob.data
-    ob.data = nouveau
-    nouveau.name = ancien.name
-    bpy.data.meshes.remove(ancien)
-
-
 def relief(ob, fonction):
     """Déplace chaque sommet le long de sa normale de fonction(position monde)."""
     me = ob.data
@@ -71,49 +55,6 @@ def sillons(echelle, profondeur, largeur=0.16):
         t = min(n / largeur, 1.0)
         return -profondeur * (1 - t * t * (3 - 2 * t)) + 0.3 * profondeur
     return f
-
-
-def decouper(ob, classes, coll, parent):
-    """Sépare un objet en plusieurs objets selon une fonction de classement des faces.
-    classes : liste de (nom_objet, test(centre_monde) -> bool, materiau, propriétés)."""
-    loc = ob.location.copy()
-    sortie = []
-    deja = set()
-    for nom, test, mat, props in classes:
-        bm = bmesh.new()
-        bm.from_mesh(ob.data)
-        bm.faces.ensure_lookup_table()
-        a_garder = []
-        for f in bm.faces:
-            if f.index in deja:
-                continue
-            if test(f.calc_center_median() + loc):
-                a_garder.append(f.index)
-        garder = set(a_garder)
-        deja |= garder
-        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.index not in garder], context="FACES")
-        if not bm.faces:
-            bm.free()
-            continue
-        me = bpy.data.meshes.new(nom)
-        bm.to_mesh(me)
-        bm.free()
-        c = sum((v.co for v in me.vertices), V()) / len(me.vertices)
-        me.transform(Matrix.Translation(-c))
-        if hasattr(me, "shade_smooth"):
-            me.shade_smooth()
-        me.materials.append(mat)
-        o = bpy.data.objects.new(nom, me)
-        o.location = loc + c
-        coll.objects.link(o)
-        o.parent = parent
-        for k, v in props.items():
-            o[k] = v
-        sortie.append(o)
-    me = ob.data
-    bpy.data.objects.remove(ob, do_unlink=True)
-    bpy.data.meshes.remove(me)
-    return sortie
 
 
 # ------------------------------------------------------------------ construction

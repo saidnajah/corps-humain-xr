@@ -52,7 +52,13 @@
     "fichier": "modeles/organes.glb",
     "fiches": "data/organes.json",
     "couleur": "#c9787a",
-    "disponible": false
+    "disponible": true,
+    "types": [
+      { "id": "respiratoire", "nom": "Respiratoire" },
+      { "id": "digestif", "nom": "Digestif" },
+      { "id": "urinaire", "nom": "Urinaire" },
+      { "id": "endocrine", "nom": "Glandes" }
+    ]
   },
   {
     "id": "muscles",
