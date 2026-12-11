@@ -501,6 +501,11 @@ const ui = $('ui');
 for (const el of ui.querySelectorAll('.carte')) el.addEventListener('beforexrselect', (e) => e.preventDefault());
 
 const xrbtns = $('xrbtns');
+// Casque branché à un PC (HTC Vive, Index, Quest en Link… via SteamVR / OpenXR) : la résolution conseillée
+// par SteamVR est très élevée pour un navigateur ; on rend à 75 % pour garder 90 images/s et une image stable.
+// Le navigateur du Quest (autonome) garde sa résolution par défaut.
+const VR_SUR_PC = /Windows NT|Macintosh/.test(navigator.userAgent) && !/OculusBrowser|Quest/.test(navigator.userAgent);
+if (VR_SUR_PC) renderer.xr.setFramebufferScaleFactor(0.75);
 const vrBtn = VRButton.createButton(renderer, { optionalFeatures: ['local-floor', 'bounded-floor', 'hand-tracking'] });
 const arBtn = ARButton.createButton(renderer, {
   optionalFeatures: ['hit-test', 'local-floor', 'dom-overlay', 'hand-tracking'],
@@ -964,6 +969,7 @@ function majOpaciteCouche(c, delta) {
 }
 
 function dessinerMenuVR() {
+  signatureAvant = signatureMenu();
   const ctx = toileMenu.getContext('2d');
   ctx.clearRect(0, 0, MW, MH);
   ctx.fillStyle = 'rgba(13,17,23,0.94)';
@@ -1104,7 +1110,14 @@ function animerSaisies() {
 }
 
 // ------------------------------------------------------------------ VR : mise à jour à chaque image
-let horlogeMenu = 0;
+let horlogeMenu = 0, signatureAvant = '';
+// ce qu'affiche le menu : il n'est redessiné (et la texture renvoyée à la carte graphique) que si cela change,
+// pour éviter une saccade périodique dans le casque
+function signatureMenu() {
+  return [survolMenu, etat.region, etat.battements, etat.respiration, !!etat.contraction, etat.eclateCible,
+    etat.isole, etat.labo, etat.selection ? etat.selection.uuid : '',
+    ...etat.couches.map((c) => `${c.visible}${Math.round(c.opacite * 100)}`)].join('|');
+}
 function majVR() {
   if (menuAPlacer && placerMenuVR()) { menuAPlacer = false; dessinerMenuVR(); }
   majArc();
@@ -1118,10 +1131,11 @@ function majVR() {
     c.userData.rayon.visible = !!c.userData.source && c.userData.source.targetRayMode === 'tracked-pointer' && visee !== c;
   }
   const now = performance.now();
-  if (survol !== survolMenu || now - horlogeMenu > 500) {   // l'état peut aussi changer ailleurs (fiche, sélection)
+  if (menuVR.visible && (survol !== survolMenu || now - horlogeMenu > 250)) {   // l'état peut aussi changer ailleurs
     survolMenu = survol;
     horlogeMenu = now;
-    if (menuVR.visible) dessinerMenuVR();
+    const sig = signatureMenu();
+    if (sig !== signatureAvant) dessinerMenuVR();
   }
 }
 
