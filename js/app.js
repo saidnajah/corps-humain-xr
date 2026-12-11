@@ -509,6 +509,39 @@ const arBtn = ARButton.createButton(renderer, {
 arBtn.classList.add('primary');
 xrbtns.append(arBtn, vrBtn);
 
+// Message à l'écran : sur un casque branché au PC (HTC, Index…), on ne voit pas la console ; on affiche
+// l'avancement de l'entrée en VR et toute erreur, pour pouvoir la signaler.
+const messageXR = document.createElement('div');
+messageXR.id = 'messageXR';
+messageXR.hidden = true;
+document.body.append(messageXR);
+let minuterieMessage = 0;
+function afficherMessageXR(texte, erreur = false, duree = 0) {
+  messageXR.textContent = texte;
+  messageXR.classList.toggle('erreur', erreur);
+  messageXR.hidden = false;
+  clearTimeout(minuterieMessage);
+  if (duree) minuterieMessage = setTimeout(() => { messageXR.hidden = true; }, duree);
+}
+let attenteVR = 0;
+vrBtn.addEventListener('click', () => {
+  if (renderer.xr.isPresenting) return;
+  afficherMessageXR('Démarrage de la VR… mettez le casque.');
+  clearTimeout(attenteVR);
+  attenteVR = setTimeout(() => {
+    if (!renderer.xr.isPresenting) afficherMessageXR("Le casque n'a pas répondu. Vérifiez que SteamVR est lancé, "
+      + 'que le casque est réveillé (sur la tête) et que SteamVR est le runtime OpenXR, puis réessayez.', true);
+  }, 12000);
+});
+const erreurXR = (e) => {
+  const err = e.reason ?? e.error ?? e;
+  const texte = `${err?.name ?? 'Erreur'} : ${err?.message ?? err}`;
+  console.error(err);
+  afficherMessageXR(`Erreur : ${texte}`, true);
+};
+addEventListener('unhandledrejection', erreurXR);
+addEventListener('error', erreurXR);
+
 // ------------------------------------------------------------------ AR sans WebXR
 // iPhone / iPad : Safari ne gère pas l'AR en WebXR ; on propose AR Quick Look avec des fichiers USDZ.
 // Autres appareils sans AR (PC) : un QR code pour ouvrir le site sur un téléphone.
@@ -696,6 +729,8 @@ function placerPanneau3D() {
 }
 
 renderer.xr.addEventListener('sessionstart', () => {
+  clearTimeout(attenteVR);
+  if (!messageXR.classList.contains('erreur')) messageXR.hidden = true;
   const session = renderer.xr.getSession();
   const ar = session.environmentBlendMode && session.environmentBlendMode !== 'opaque';
   etat.xr = ar ? 'ar' : 'vr';

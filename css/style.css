@@ -100,3 +100,9 @@ button.b.on { background: #1f3a5f; border-color: var(--acc) }
 #arMenu .fermer { position: absolute; top: 8px; right: 8px }
 /* lisibles sur le décor clair du laboratoire */
 #xrbtns button:not(#btnARMenu) { background: rgba(13, 17, 23, .78) !important }
+
+/* message d'entrée en VR / erreur XR */
+#messageXR { position: absolute; left: 50%; bottom: 76px; transform: translateX(-50%); z-index: 20;
+  max-width: min(560px, calc(100vw - 24px)); padding: 10px 14px; border-radius: 10px; font-size: 14px;
+  background: rgba(13,17,23,.9); color: #e6edf3; border: 1px solid #30363d; pointer-events: none; text-align: center }
+#messageXR.erreur { background: rgba(90,20,20,.94); border-color: #f85149; user-select: text; pointer-events: auto }
